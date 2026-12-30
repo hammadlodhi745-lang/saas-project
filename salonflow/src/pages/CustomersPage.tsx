@@ -10,7 +10,7 @@ import { Sidebar } from '../components/Sidebar'
 import { salonProfile } from '../data/dashboard'
 import type { Appointment } from '../data/dashboard'
 import { getCustomerActivity } from '../data/customers'
-import type { Customer, CustomerActivity, CustomerDraft } from '../data/customers'
+import type { Customer, CustomerActivity, CustomerDraft, CustomerStatusOverride } from '../data/customers'
 import './CustomersPage.css'
 
 type CustomersPageProps = {
@@ -18,6 +18,7 @@ type CustomersPageProps = {
   appointments: Appointment[]
   onAddCustomer: (draft: CustomerDraft) => void
   onUpdateCustomer: (customerId: string, draft: CustomerDraft) => void
+  onUpdateStatus: (customerId: string, statusOverride: CustomerStatusOverride | null) => void
   onDeleteCustomer: (customerId: string) => void
 }
 
@@ -31,6 +32,7 @@ export function CustomersPage({
   appointments,
   onAddCustomer,
   onUpdateCustomer,
+  onUpdateStatus,
   onDeleteCustomer,
 }: CustomersPageProps) {
   const [query, setQuery] = useState('')
@@ -135,7 +137,7 @@ export function CustomersPage({
               </div>
             )}
           </section>
-          <p className="customers-session-note">Changes are local to this page and reset when you refresh.</p>
+          <p className="customers-session-note">Sample records are shown; changes stay in browser memory and reset on refresh. Nothing is saved to a backend.</p>
         </div>
       </main>
       {activeDialog && (
@@ -148,6 +150,7 @@ export function CustomersPage({
           onClose={() => setActiveDialog(null)}
           onModeChange={(mode) => setActiveDialog({ ...activeDialog, mode })}
           onSave={saveCustomer}
+          onUpdateStatus={onUpdateStatus}
           onDelete={deleteCustomer}
         />
       )}

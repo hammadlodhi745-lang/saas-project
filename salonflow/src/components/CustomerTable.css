@@ -83,6 +83,25 @@
   font-weight: 600;
 }
 
+.customer-status-origin {
+  display: block;
+  margin-top: 3px;
+  color: #96919e;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.customer-card-status {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.customer-card-status .customer-status-origin {
+  margin-top: 0;
+}
+
 .activity-active {
   color: #62836a;
   background: #edf4ee;

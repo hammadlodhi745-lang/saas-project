@@ -2,6 +2,7 @@ import { formatFullDate, getDateKey, todayDate } from './dashboard'
 import type { AvatarTone } from './dashboard'
 
 export type CustomerActivity = 'Active' | 'Inactive' | 'New'
+export type CustomerStatusOverride = Exclude<CustomerActivity, 'New'>
 
 export type CustomerHistoryEntry = {
   id: string
@@ -20,6 +21,7 @@ export type Customer = {
   color: AvatarTone
   joinedAt: string
   history: CustomerHistoryEntry[]
+  statusOverride?: CustomerStatusOverride
 }
 
 export type CustomerDraft = Pick<Customer, 'name' | 'email' | 'phone'>
@@ -105,13 +107,24 @@ export const customers: Customer[] = [
   },
 ]
 
-export function getCustomerActivity(customer: Customer): CustomerActivity {
+export function getAutomaticCustomerActivity(customer: Customer): CustomerActivity {
   const completedVisits = customer.history.filter((visit) => visit.status === 'Completed')
   if (completedVisits.length === 0) return 'New'
   const mostRecentVisit = completedVisits.reduce((latest, visit) => (
     visit.date > latest ? visit.date : latest
   ), completedVisits[0].date)
   return mostRecentVisit >= activeCutoffDate ? 'Active' : 'Inactive'
+}
+
+export function getCustomerActivity(customer: Customer): CustomerActivity {
+  const automaticActivity = getAutomaticCustomerActivity(customer)
+  return automaticActivity === 'New' ? 'New' : customer.statusOverride ?? automaticActivity
+}
+
+export function getCustomerStatusSource(customer: Customer): 'Automatic' | 'Manual override' {
+  return customer.statusOverride && getAutomaticCustomerActivity(customer) !== 'New'
+    ? 'Manual override'
+    : 'Automatic'
 }
 
 export function getCustomerMetrics(customer: Customer) {

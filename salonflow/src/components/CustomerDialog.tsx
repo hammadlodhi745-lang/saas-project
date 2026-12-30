@@ -2,6 +2,7 @@ import { CalendarDays, Clock3, Mail, Phone, UserRound, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { EmptyState } from './EmptyState'
+import { CustomerStatusControl } from './CustomerStatusControl'
 import {
   formatAppointmentDate,
   formatAppointmentTime,
@@ -11,7 +12,7 @@ import {
 } from '../data/dashboard'
 import type { Appointment } from '../data/dashboard'
 import { getCustomerActivity, getCustomerMetrics } from '../data/customers'
-import type { Customer, CustomerDraft } from '../data/customers'
+import type { Customer, CustomerDraft, CustomerStatusOverride } from '../data/customers'
 import './CustomerDialog.css'
 
 export type CustomerDialogMode = 'details' | 'add' | 'edit' | 'delete'
@@ -24,6 +25,7 @@ type CustomerDialogProps = {
   onClose: () => void
   onModeChange: (mode: CustomerDialogMode) => void
   onSave: (draft: CustomerDraft) => void
+  onUpdateStatus: (customerId: string, statusOverride: CustomerStatusOverride | null) => void
   onDelete: () => void
 }
 
@@ -43,6 +45,7 @@ export function CustomerDialog({
   onClose,
   onModeChange,
   onSave,
+  onUpdateStatus,
   onDelete,
 }: CustomerDialogProps) {
   const [form, setForm] = useState<CustomerDraft>(() => ({
@@ -187,6 +190,7 @@ export function CustomerDialog({
                 <span className={`customer-activity-badge activity-${activity.toLowerCase()}`}>{activity}</span>
               </div>
             </div>
+            <CustomerStatusControl customer={customer} onUpdateStatus={onUpdateStatus} />
             <div className="customer-profile-contact">
               <span><Mail size={14} />{customer.email}</span>
               <span><Phone size={14} />{customer.phone}</span>

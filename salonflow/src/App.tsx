@@ -17,8 +17,8 @@ import { AppointmentsPage } from './pages/AppointmentsPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { appointments as sampleAppointments, getInitials, getTodayLabel, salonProfile, staffOverview, todayDate } from './data/dashboard'
 import type { Appointment } from './data/dashboard'
-import { customers as sampleCustomers } from './data/customers'
-import type { Customer, CustomerDraft } from './data/customers'
+import { getAutomaticCustomerActivity, customers as sampleCustomers } from './data/customers'
+import type { Customer, CustomerDraft, CustomerStatusOverride } from './data/customers'
 import './App.css'
 
 type DashboardProps = {
@@ -206,6 +206,13 @@ function App() {
         : appointment
     )))
   }
+  const updateCustomerStatus = (customerId: string, statusOverride: CustomerStatusOverride | null) => {
+    setCustomerRecords((currentCustomers) => currentCustomers.map((customer) => {
+      if (customer.id !== customerId) return customer
+      if (statusOverride !== null && getAutomaticCustomerActivity(customer) === 'New') return customer
+      return { ...customer, statusOverride: statusOverride ?? undefined }
+    }))
+  }
   const deleteCustomer = (customerId: string) => {
     setCustomerRecords((currentCustomers) => currentCustomers.filter((customer) => customer.id !== customerId))
     setAppointmentRecords((currentAppointments) => currentAppointments.map((appointment) => (
@@ -245,6 +252,7 @@ function App() {
             appointments={appointmentRecords}
             onAddCustomer={addCustomer}
             onUpdateCustomer={updateCustomer}
+            onUpdateStatus={updateCustomerStatus}
             onDeleteCustomer={deleteCustomer}
           />
         )}

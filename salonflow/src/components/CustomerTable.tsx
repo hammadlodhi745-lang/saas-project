@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { getInitials } from '../data/dashboard'
-import { getCustomerActivity, getCustomerMetrics } from '../data/customers'
+import { getCustomerActivity, getCustomerMetrics, getCustomerStatusSource } from '../data/customers'
 import type { Customer } from '../data/customers'
 import './CustomerTable.css'
 
@@ -54,7 +54,10 @@ export function CustomerTable({ customers, onSelect }: CustomerTableProps) {
                     <small>{customer.phone}</small>
                   </span>
                 </td>
-                <td><span className={getActivityClass(activity)}>{activity}</span></td>
+                <td>
+                  <span className={getActivityClass(activity)}>{activity}</span>
+                  <small className="customer-status-origin">{getCustomerStatusSource(customer)}</small>
+                </td>
                 <td className="customer-table-number">{metrics.totalVisits}</td>
                 <td className="customer-table-number">{formatCurrency(metrics.totalSpend)}</td>
                 <td className="customer-table-muted">{metrics.lastVisit}</td>
@@ -75,7 +78,10 @@ export function CustomerTable({ customers, onSelect }: CustomerTableProps) {
                   <span className={`customer-avatar customer-avatar-${customer.color}`} aria-hidden="true">{getInitials(customer.name)}</span>
                   <strong>{customer.name}</strong>
                 </span>
-                <span className={getActivityClass(activity)}>{activity}</span>
+                <span className="customer-card-status">
+                  <span className={getActivityClass(activity)}>{activity}</span>
+                  <small className="customer-status-origin">{getCustomerStatusSource(customer)}</small>
+                </span>
               </header>
               <div className="customer-card-contact">
                 <span>{customer.email}</span>
