@@ -4,7 +4,6 @@ import type { FormEvent } from 'react'
 import {
   formatAppointmentDate,
   formatAppointmentTime,
-  services,
   todayDate,
 } from '../data/dashboard'
 import type { Appointment } from '../data/dashboard'
@@ -46,8 +45,8 @@ export function AppointmentDialog({
   const [date, setDate] = useState(appointment.date)
   const [time, setTime] = useState(appointment.time)
   const [amount, setAmount] = useState(() => {
-    const catalogPrice = services.find((service) => service.name === appointment.service)?.price
-    return catalogPrice === undefined ? '' : String(catalogPrice)
+    const savedPrice = appointment.amount ?? appointment.servicePriceSnapshot
+    return savedPrice === null ? '' : String(savedPrice)
   })
   const [error, setError] = useState('')
 

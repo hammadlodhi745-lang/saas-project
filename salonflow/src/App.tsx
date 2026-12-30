@@ -15,17 +15,27 @@ import {
 } from './components/WorkspaceSections'
 import { AppointmentsPage } from './pages/AppointmentsPage'
 import { CustomersPage } from './pages/CustomersPage'
-import { appointments as sampleAppointments, getInitials, getTodayLabel, salonProfile, staffOverview, todayDate } from './data/dashboard'
-import type { Appointment } from './data/dashboard'
+import { ServicesPage } from './pages/ServicesPage'
+import {
+  appointments as sampleAppointments,
+  getInitials,
+  getTodayLabel,
+  salonProfile,
+  services as sampleServices,
+  staffOverview,
+  todayDate,
+} from './data/dashboard'
+import type { Appointment, SalonService, SalonServiceDraft } from './data/dashboard'
 import { getAutomaticCustomerActivity, customers as sampleCustomers } from './data/customers'
 import type { Customer, CustomerDraft, CustomerStatusOverride } from './data/customers'
 import './App.css'
 
 type DashboardProps = {
   appointments: Appointment[]
+  services: SalonService[]
 }
 
-function Dashboard({ appointments }: DashboardProps) {
+function Dashboard({ appointments, services }: DashboardProps) {
   const ownerFirstName = salonProfile.ownerName.trim().split(/\s+/)[0]
   const todayLabel = getTodayLabel()
   const activeAppointmentsCount = appointments.filter((appointment) => (
@@ -116,7 +126,7 @@ function Dashboard({ appointments }: DashboardProps) {
           </section>
           <section className="dashboard-grid dashboard-grid-sections">
             <CustomerSection appointments={appointments} />
-            <ServicesSection />
+            <ServicesSection services={services} />
           </section>
           <section className="dashboard-grid dashboard-grid-sections">
             <BusinessSettingsSection />
@@ -131,6 +141,7 @@ function Dashboard({ appointments }: DashboardProps) {
 
 function App() {
   const [appointmentRecords, setAppointmentRecords] = useState<Appointment[]>(sampleAppointments)
+  const [serviceRecords, setServiceRecords] = useState<SalonService[]>(sampleServices)
   const [customerRecords, setCustomerRecords] = useState<Customer[]>(sampleCustomers)
   const completedAppointmentIds = useRef(new Set<string>())
   const updateAppointment = (id: string, updates: Partial<Appointment>) => {
@@ -219,10 +230,24 @@ function App() {
       appointment.customerId === customerId ? { ...appointment, customerId: null } : appointment
     )))
   }
+  const addService = (draft: SalonServiceDraft) => {
+    setServiceRecords((currentServices) => [
+      { ...draft, id: crypto.randomUUID() },
+      ...currentServices,
+    ])
+  }
+  const updateService = (serviceId: string, draft: SalonServiceDraft) => {
+    setServiceRecords((currentServices) => currentServices.map((service) => (
+      service.id === serviceId ? { ...service, ...draft } : service
+    )))
+  }
+  const deleteService = (serviceId: string) => {
+    setServiceRecords((currentServices) => currentServices.filter((service) => service.id !== serviceId))
+  }
 
   return (
     <Routes>
-      <Route path="/" element={<Dashboard appointments={appointmentRecords} />} />
+      <Route path="/" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} />} />
       <Route
         path="/appointments"
         element={(
@@ -257,7 +282,19 @@ function App() {
           />
         )}
       />
-      <Route path="*" element={<Dashboard appointments={appointmentRecords} />} />
+      <Route
+        path="/services"
+        element={(
+          <ServicesPage
+            services={serviceRecords}
+            appointments={appointmentRecords}
+            onAddService={addService}
+            onUpdateService={updateService}
+            onDeleteService={deleteService}
+          />
+        )}
+      />
+      <Route path="*" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} />} />
     </Routes>
   )
 }

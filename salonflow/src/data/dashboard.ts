@@ -18,6 +18,7 @@ export type Appointment = {
   phone: string
   email: string
   service: string
+  servicePriceSnapshot: number | null
   staff: string
   status: AppointmentStatus
   amount: number | null
@@ -89,13 +90,53 @@ export const salonProfile: SalonProfile = {
   ownerName: 'Olivia Foster',
 }
 
+export const serviceCategories = ['Hair', 'Color', 'Styling', 'Nails', 'Other'] as const
+export type ServiceCategory = (typeof serviceCategories)[number]
+export type ServiceStatus = 'Active' | 'Inactive'
+
+export type SalonService = {
+  id: string
+  name: string
+  description: string
+  category: ServiceCategory
+  price: number
+  durationMinutes: number
+  status: ServiceStatus
+}
+
+export type SalonServiceDraft = Omit<SalonService, 'id'>
+
+export const services: SalonService[] = [
+  { id: 'service-balayage-toner', name: 'Balayage & toner', description: 'Dimensional balayage finished with a customized toner.', category: 'Color', durationMinutes: 150, price: 185, status: 'Active' },
+  { id: 'service-signature-blowout', name: 'Signature blowout', description: 'Shampoo, blow-dry, and a polished finish.', category: 'Styling', durationMinutes: 45, price: 65, status: 'Active' },
+  { id: 'service-cut-style', name: 'Cut & style', description: 'Precision haircut followed by a styled finish.', category: 'Hair', durationMinutes: 60, price: 95, status: 'Active' },
+  { id: 'service-gel-manicure', name: 'Gel manicure', description: 'Nail shaping and a long-wear gel polish finish.', category: 'Nails', durationMinutes: 60, price: 58, status: 'Active' },
+  { id: 'service-gloss-blowout', name: 'Gloss & blowout', description: 'A gloss treatment finished with a salon blowout.', category: 'Color', durationMinutes: 75, price: 110, status: 'Active' },
+]
+
+export function getActiveServices(serviceRecords: readonly SalonService[]): SalonService[] {
+  return serviceRecords.filter((service) => service.status === 'Active')
+}
+
+export function formatDurationMinutes(minutes: number): string {
+  const hours = Math.floor(minutes / 60)
+  const remainingMinutes = minutes % 60
+  if (hours === 0) return `${minutes} min`
+  if (remainingMinutes === 0) return `${hours} hr${hours === 1 ? '' : 's'}`
+  return `${hours} hr${hours === 1 ? '' : 's'} ${remainingMinutes} min`
+}
+
+function getServicePriceSnapshot(serviceName: string): number | null {
+  return services.find((service) => service.name === serviceName)?.price ?? null
+}
+
 export const appointments: Appointment[] = [
-  { id: 'apt-101', customerId: 'customer-emma-mitchell', date: getDateOffset(0), time: '13:30', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Balayage & toner', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
-  { id: 'apt-102', customerId: 'customer-sophie-chen', date: getDateOffset(0), time: '14:00', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Signature blowout', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
-  { id: 'apt-103', customerId: 'customer-olivia-reed', date: getDateOffset(0), time: '14:45', client: 'Olivia Reed', phone: '+1 (212) 555-0163', email: 'olivia.reed@example.com', service: 'Cut & style', staff: 'Mia Patel', status: 'In progress', amount: null, color: 'sage' },
-  { id: 'apt-104', customerId: 'customer-nina-brooks', date: getDateOffset(0), time: '15:30', client: 'Nina Brooks', phone: '+1 (212) 555-0129', email: 'nina.brooks@example.com', service: 'Gel manicure', staff: 'Sofia Kim', status: 'Checked in', amount: null, color: 'sand' },
-  { id: 'apt-105', customerId: 'customer-emma-mitchell', date: getDateOffset(1), time: '10:00', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Root touch-up', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
-  { id: 'apt-106', customerId: 'customer-sophie-chen', date: getDateOffset(2), time: '11:30', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Gloss & blowout', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
+  { id: 'apt-101', customerId: 'customer-emma-mitchell', date: getDateOffset(0), time: '13:30', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Balayage & toner', servicePriceSnapshot: getServicePriceSnapshot('Balayage & toner'), staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
+  { id: 'apt-102', customerId: 'customer-sophie-chen', date: getDateOffset(0), time: '14:00', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Signature blowout', servicePriceSnapshot: getServicePriceSnapshot('Signature blowout'), staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
+  { id: 'apt-103', customerId: 'customer-olivia-reed', date: getDateOffset(0), time: '14:45', client: 'Olivia Reed', phone: '+1 (212) 555-0163', email: 'olivia.reed@example.com', service: 'Cut & style', servicePriceSnapshot: getServicePriceSnapshot('Cut & style'), staff: 'Mia Patel', status: 'In progress', amount: null, color: 'sage' },
+  { id: 'apt-104', customerId: 'customer-nina-brooks', date: getDateOffset(0), time: '15:30', client: 'Nina Brooks', phone: '+1 (212) 555-0129', email: 'nina.brooks@example.com', service: 'Gel manicure', servicePriceSnapshot: getServicePriceSnapshot('Gel manicure'), staff: 'Sofia Kim', status: 'Checked in', amount: null, color: 'sand' },
+  { id: 'apt-105', customerId: 'customer-emma-mitchell', date: getDateOffset(1), time: '10:00', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Root touch-up', servicePriceSnapshot: null, staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
+  { id: 'apt-106', customerId: 'customer-sophie-chen', date: getDateOffset(2), time: '11:30', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Gloss & blowout', servicePriceSnapshot: getServicePriceSnapshot('Gloss & blowout'), staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
 ]
 
 export const activities: {
@@ -109,20 +150,6 @@ export const activities: {
   { title: 'Sophie Chen', detail: 'booked a blowout', time: '9:42 AM', avatarTone: 'rose', icon: ArrowDownLeft, tone: 'incoming' },
   { title: 'Ava Morgan', detail: 'completed an appointment', time: '9:18 AM', avatarTone: 'lilac', icon: ArrowUpRight, tone: 'outgoing' },
   { title: 'Nina Brooks', detail: 'left a 5-star review', time: '8:56 AM', avatarTone: 'sand', icon: Star, tone: 'review' },
-]
-
-type SalonService = {
-  name: string
-  duration?: string
-  price: number
-}
-
-export const services: SalonService[] = [
-  { name: 'Balayage & toner', duration: '2 hr 30 min', price: 185 },
-  { name: 'Signature blowout', duration: '45 min', price: 65 },
-  { name: 'Cut & style', duration: '1 hr', price: 95 },
-  { name: 'Gel manicure', price: 58 },
-  { name: 'Gloss & blowout', price: 110 },
 ]
 
 export function getInitials(name: string): string {

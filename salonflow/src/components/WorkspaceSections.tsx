@@ -1,6 +1,7 @@
 import { ArrowUpRight, CalendarDays, CircleHelp, Clock3, Scissors, Settings2, UsersRound } from 'lucide-react'
-import { formatAppointmentTime, getInitials, salonProfile, services, todayDate } from '../data/dashboard'
-import type { Appointment } from '../data/dashboard'
+import { Link } from 'react-router-dom'
+import { formatAppointmentTime, formatDurationMinutes, getActiveServices, getInitials, salonProfile, todayDate } from '../data/dashboard'
+import type { Appointment, SalonService } from '../data/dashboard'
 import { EmptyState } from './EmptyState'
 import './WorkspaceSections.css'
 
@@ -54,7 +55,12 @@ export function CustomerSection({ appointments }: CustomerSectionProps) {
   )
 }
 
-export function ServicesSection() {
+type ServicesSectionProps = {
+  services: SalonService[]
+}
+
+export function ServicesSection({ services }: ServicesSectionProps) {
+  const activeServices = getActiveServices(services)
   return (
     <section className="panel workspace-panel" id="services" aria-labelledby="services-title">
       <div className="section-heading">
@@ -62,16 +68,16 @@ export function ServicesSection() {
           <p className="eyebrow">SALON MENU</p>
           <h2 id="services-title">Popular services</h2>
         </div>
-        <Scissors size={17} className="workspace-heading-icon" />
+        <Link className="text-link" to="/services">Manage menu</Link>
       </div>
-      {services.length === 0 ? (
-        <EmptyState icon={Scissors} title="No services listed" description="Your service menu will appear here." />
+      {activeServices.length === 0 ? (
+        <EmptyState icon={Scissors} title="No active services" description="Active services will appear here." />
       ) : (
         <ul className="workspace-list">
-          {services.map((service) => (
-            <li className="workspace-list-item service-list-item" key={service.name}>
+          {activeServices.map((service) => (
+            <li className="workspace-list-item service-list-item" key={service.id}>
               <span className="service-name">{service.name}</span>
-              {service.duration && <span className="service-duration"><Clock3 size={12} />{service.duration}</span>}
+              <span className="service-duration"><Clock3 size={12} />{formatDurationMinutes(service.durationMinutes)}</span>
               <strong className="service-price">{formatCurrency(service.price)}</strong>
             </li>
           ))}

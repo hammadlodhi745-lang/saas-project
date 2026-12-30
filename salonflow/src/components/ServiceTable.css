@@ -1,0 +1,175 @@
+.service-table-responsive {
+  overflow-x: auto;
+}
+
+.service-management-table {
+  min-width: 730px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.service-management-table thead {
+  background: #faf9fb;
+}
+
+.service-management-table th {
+  height: 39px;
+  color: #9a95a1;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.service-management-table th:first-child,
+.service-management-table td:first-child {
+  padding-left: 18px;
+}
+
+.service-management-table th:last-child,
+.service-management-table td:last-child {
+  padding-right: 12px;
+}
+
+.service-management-table td {
+  height: 66px;
+  border-top: 1px solid #f1eff3;
+  color: #625d68;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.service-table-name {
+  display: grid;
+  max-width: 300px;
+  gap: 4px;
+}
+
+.service-table-name strong {
+  overflow: hidden;
+  color: #413d48;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.service-table-name small {
+  overflow: hidden;
+  color: #96919e;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.service-table-price {
+  color: #514c59 !important;
+  font-weight: 600;
+}
+
+.service-status-badge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.service-status-badge.is-active {
+  color: #42765f;
+  background: #edf5f0;
+}
+
+.service-status-badge.is-inactive {
+  color: #77717f;
+  background: #f1eff3;
+}
+
+.service-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.service-actions .icon-button {
+  width: 30px;
+  height: 30px;
+}
+
+.service-delete-button:hover {
+  color: #aa4f51;
+  background: #fbf0f0;
+}
+
+.service-cards {
+  display: none;
+}
+
+.service-card {
+  border-top: 1px solid #f1eff3;
+  padding: 15px;
+}
+
+.service-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.service-card-heading > div {
+  display: grid;
+  gap: 4px;
+}
+
+.service-card-heading strong {
+  color: #413d48;
+  font-size: 11px;
+}
+
+.service-card-heading > div span {
+  color: #96919e;
+  font-size: 9px;
+}
+
+.service-card-description {
+  margin: 9px 0;
+  color: #77717f;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.service-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #96919e;
+  font-size: 9px;
+}
+
+.service-card-details span {
+  display: flex;
+  gap: 5px;
+}
+
+.service-card-details strong {
+  color: #514c59;
+  font-weight: 600;
+}
+
+.service-card .service-actions {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .service-table-responsive {
+    display: none;
+  }
+
+  .service-cards {
+    display: grid;
+  }
+}

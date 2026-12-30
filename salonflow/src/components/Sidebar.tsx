@@ -16,7 +16,7 @@ const navigation = [
   { label: 'Overview', icon: LayoutDashboard, href: '#overview' },
   { label: 'Appointments', icon: CalendarDays, href: '/appointments' },
   { label: 'Customers', icon: UsersRound, href: '/customers' },
-  { label: 'Services', icon: Scissors, href: '#services' },
+  { label: 'Services', icon: Scissors, href: '/services' },
   { label: 'Reports', icon: BarChart3, href: '#revenue' },
 ]
 
@@ -27,7 +27,9 @@ type SidebarProps = {
 
 export function Sidebar({ profile, appointmentCount }: SidebarProps) {
   const location = useLocation()
-  const onManagementPage = location.pathname === '/appointments' || location.pathname === '/customers'
+  const onManagementPage = location.pathname === '/appointments'
+    || location.pathname === '/customers'
+    || location.pathname === '/services'
   const activeHref = onManagementPage ? location.pathname : location.hash || '#overview'
   const getDestination = (href: string) => (
     href.startsWith('#') && onManagementPage ? `/${href}` : href

@@ -1,0 +1,67 @@
+.service-dialog {
+  width: min(100%, 540px);
+}
+
+.service-form {
+  display: grid;
+  gap: 13px;
+  padding-top: 16px;
+}
+
+.service-form label {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #5d5965;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.service-form input,
+.service-form select,
+.service-form textarea {
+  width: 100%;
+  min-height: 37px;
+  padding: 8px 9px;
+  border: 1px solid #e9e6ef;
+  border-radius: 6px;
+  color: #514c59;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.service-form textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.service-form input:focus,
+.service-form select:focus,
+.service-form textarea:focus {
+  border-color: #b8acd7;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgb(120 99 189 / 10%);
+}
+
+.service-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.service-form-error {
+  margin: 0;
+  color: #aa4f51;
+  font-size: 10px;
+}
+
+.service-delete-confirmation {
+  padding-top: 16px;
+}
+
+@media (max-width: 480px) {
+  .service-form-row {
+    grid-template-columns: 1fr;
+  }
+}
