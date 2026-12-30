@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
 import { useRef, useState } from 'react'
 import { ActivityFeed } from './components/ActivityFeed'
 import { AppointmentList } from './components/AppointmentList'
@@ -16,31 +16,60 @@ import {
 import { AppointmentsPage } from './pages/AppointmentsPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { ServicesPage } from './pages/ServicesPage'
+import { TeamPage } from './pages/TeamPage'
 import {
   appointments as sampleAppointments,
-  getInitials,
   getTodayLabel,
   salonProfile,
   services as sampleServices,
-  staffOverview,
   todayDate,
 } from './data/dashboard'
-import type { Appointment, SalonService, SalonServiceDraft } from './data/dashboard'
+import { formatAppointmentTime } from './data/dashboard'
+import type { Appointment, AvatarTone, SalonService, SalonServiceDraft } from './data/dashboard'
 import { getAutomaticCustomerActivity, customers as sampleCustomers } from './data/customers'
 import type { Customer, CustomerDraft, CustomerStatusOverride } from './data/customers'
+import { getBookableStaffForService, getCurrentTimeKey, getStaffAvatarLabel, getWorkingDay, isStaffAvailableAt, sampleStaffMembers } from './data/team'
+import type { StaffMember, StaffMemberDraft } from './data/team'
 import './App.css'
 
 type DashboardProps = {
   appointments: Appointment[]
   services: SalonService[]
+  staffMembers: StaffMember[]
 }
 
-function Dashboard({ appointments, services }: DashboardProps) {
+function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
   const ownerFirstName = salonProfile.ownerName.trim().split(/\s+/)[0]
   const todayLabel = getTodayLabel()
+  const today = getWorkingDay()
+  const activeStaff = staffMembers.filter((staff) => staff.status === 'Active')
+  const scheduledStaff = activeStaff.filter((staff) => (
+    staff.workSchedule.some((shift) => shift.day === today)
+  ))
   const activeAppointmentsCount = appointments.filter((appointment) => (
     appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
   )).length
+  const todayAppointments = appointments.filter((appointment) => (
+    appointment.date === todayDate
+    && appointment.status !== 'Cancelled'
+    && appointment.status !== 'Completed'
+  ))
+  const uncoveredAppointmentsCount = todayAppointments.filter((appointment) => {
+    const service = services.find((item) => item.name === appointment.service)
+    const bookableStaff = service
+      ? getBookableStaffForService(staffMembers, service.id, services)
+      : []
+    const assignedStaff = bookableStaff.find((staff) => staff.id === appointment.staffId)
+    return !service
+      || !assignedStaff
+      || !isStaffAvailableAt(assignedStaff, today, appointment.time, service.durationMinutes)
+  }).length
+  const currentTime = getCurrentTimeKey()
+  const nextShiftStart = scheduledStaff
+    .flatMap((staff) => staff.workSchedule
+      .filter((shift) => shift.day === today && shift.startTime > currentTime)
+      .map((shift) => shift.startTime))
+    .sort()[0]
 
   return (
     <div className="app-shell">
@@ -84,8 +113,8 @@ function Dashboard({ appointments, services }: DashboardProps) {
             />
             <StatCard
               label="Active staff"
-              value={String(staffOverview.total)}
-              detail={`${staffOverview.onShift} working today`}
+              value={String(activeStaff.length)}
+              detail={`${scheduledStaff.length} working today`}
               icon="staff"
               tone="blue"
             />
@@ -104,23 +133,27 @@ function Dashboard({ appointments, services }: DashboardProps) {
                   <p className="eyebrow">YOUR PEOPLE</p>
                   <h2>Team today</h2>
                 </div>
-                <a href="#team" className="text-link">View team</a>
+                <Link to="/team" className="text-link">View team</Link>
               </div>
               <div className="team-summary">
                 <div className="avatar-stack" aria-hidden="true">
-                  {staffOverview.visibleOnShift.map((staff) => (
-                    <span className={`team-avatar avatar-${staff.color}`} key={staff.name}>{getInitials(staff.name)}</span>
+                  {scheduledStaff.slice(0, 3).map((staff) => (
+                    <span className={`team-avatar avatar-${staff.color}`} key={staff.id}>{getStaffAvatarLabel(staff.name)}</span>
                   ))}
-                  <span className="team-avatar avatar-sand">+{staffOverview.onShift - staffOverview.visibleOnShift.length}</span>
+                  {scheduledStaff.length > 3 && (
+                    <span className="team-avatar avatar-sand">+{scheduledStaff.length - 3}</span>
+                  )}
                 </div>
                 <div>
-                  <strong>{staffOverview.onShift} of {staffOverview.total} on shift</strong>
-                  <p>Next shift starts at {staffOverview.nextShift}</p>
+                  <strong>{scheduledStaff.length} of {activeStaff.length} scheduled today</strong>
+                  <p>{nextShiftStart ? `Next shift starts at ${formatAppointmentTime(nextShiftStart)}` : 'No later shifts scheduled today'}</p>
                 </div>
               </div>
-              <div className="staff-note">
+              <div className={`staff-note${uncoveredAppointmentsCount > 0 ? ' is-warning' : ''}`}>
                 <span className="availability-dot" />
-                <span>All appointments are covered today</span>
+                <span>{uncoveredAppointmentsCount === 0
+                  ? 'All appointments are covered today'
+                  : `${uncoveredAppointmentsCount} appointment${uncoveredAppointmentsCount === 1 ? '' : 's'} need coverage`}</span>
               </div>
             </aside>
           </section>
@@ -143,6 +176,7 @@ function App() {
   const [appointmentRecords, setAppointmentRecords] = useState<Appointment[]>(sampleAppointments)
   const [serviceRecords, setServiceRecords] = useState<SalonService[]>(sampleServices)
   const [customerRecords, setCustomerRecords] = useState<Customer[]>(sampleCustomers)
+  const [staffRecords, setStaffRecords] = useState<StaffMember[]>(sampleStaffMembers)
   const completedAppointmentIds = useRef(new Set<string>())
   const updateAppointment = (id: string, updates: Partial<Appointment>) => {
     setAppointmentRecords((currentAppointments) => currentAppointments.map((appointment) => (
@@ -244,10 +278,25 @@ function App() {
   const deleteService = (serviceId: string) => {
     setServiceRecords((currentServices) => currentServices.filter((service) => service.id !== serviceId))
   }
+  const addStaff = (draft: StaffMemberDraft) => {
+    const colors: AvatarTone[] = ['lilac', 'rose', 'sage', 'sand']
+    setStaffRecords((currentStaff) => [
+      { ...draft, id: crypto.randomUUID(), color: colors[currentStaff.length % colors.length] },
+      ...currentStaff,
+    ])
+  }
+  const updateStaff = (staffId: string, draft: StaffMemberDraft) => {
+    setStaffRecords((currentStaff) => currentStaff.map((staff) => (
+      staff.id === staffId ? { ...staff, ...draft } : staff
+    )))
+  }
+  const deleteStaff = (staffId: string) => {
+    setStaffRecords((currentStaff) => currentStaff.filter((staff) => staff.id !== staffId))
+  }
 
   return (
     <Routes>
-      <Route path="/" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} />} />
+      <Route path="/" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
       <Route
         path="/appointments"
         element={(
@@ -294,7 +343,20 @@ function App() {
           />
         )}
       />
-      <Route path="*" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} />} />
+      <Route
+        path="/team"
+        element={(
+          <TeamPage
+            staffMembers={staffRecords}
+            appointments={appointmentRecords}
+            services={serviceRecords}
+            onAddStaff={addStaff}
+            onUpdateStaff={updateStaff}
+            onDeleteStaff={deleteStaff}
+          />
+        )}
+      />
+      <Route path="*" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
     </Routes>
   )
 }

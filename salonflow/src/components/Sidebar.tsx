@@ -27,7 +27,8 @@ type SidebarProps = {
 
 export function Sidebar({ profile, appointmentCount }: SidebarProps) {
   const location = useLocation()
-  const onManagementPage = location.pathname === '/appointments'
+  const onManagementPage = location.pathname === '/team'
+    || location.pathname === '/appointments'
     || location.pathname === '/customers'
     || location.pathname === '/services'
   const activeHref = onManagementPage ? location.pathname : location.hash || '#overview'
@@ -68,7 +69,7 @@ export function Sidebar({ profile, appointmentCount }: SidebarProps) {
 
       <div className="sidebar-label sidebar-label-spaced">MANAGE</div>
       <nav className="sidebar-nav" aria-label="Management navigation">
-        <Link className={`sidebar-link${activeHref === '#team' ? ' is-active' : ''}`} to={getDestination('#team')} aria-current={activeHref === '#team' ? 'page' : undefined}><UsersRound size={18} strokeWidth={1.8} /><span>Team</span></Link>
+        <Link className={`sidebar-link${activeHref === '/team' || activeHref === '#team' ? ' is-active' : ''}`} to={onManagementPage ? '/team' : '#team'} aria-current={activeHref === '/team' || activeHref === '#team' ? 'page' : undefined}><UsersRound size={18} strokeWidth={1.8} /><span>Team</span></Link>
         <Link className={`sidebar-link${activeHref === '#settings' ? ' is-active' : ''}`} to={getDestination('#settings')} aria-current={activeHref === '#settings' ? 'page' : undefined}><Settings2 size={18} strokeWidth={1.8} /><span>Settings</span></Link>
       </nav>
 

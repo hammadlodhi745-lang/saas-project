@@ -141,6 +141,10 @@
   font-size: 9px;
 }
 
+.staff-note.is-warning .availability-dot {
+  background: #be8051;
+}
+
 .availability-dot {
   width: 7px;
   height: 7px;

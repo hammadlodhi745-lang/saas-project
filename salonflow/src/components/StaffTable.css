@@ -1,0 +1,238 @@
+.staff-table-responsive {
+  overflow-x: auto;
+}
+
+.staff-management-table {
+  min-width: 800px;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.staff-management-table thead {
+  background: #faf9fb;
+}
+
+.staff-management-table th {
+  height: 39px;
+  color: #9a95a1;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.staff-management-table th:first-child,
+.staff-management-table td:first-child {
+  padding-left: 18px;
+}
+
+.staff-management-table th:last-child,
+.staff-management-table td:last-child {
+  padding-right: 12px;
+}
+
+.staff-management-table td {
+  height: 68px;
+  border-top: 1px solid #f1eff3;
+  color: #625d68;
+  font-size: 10px;
+}
+
+.staff-table-identity {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.staff-avatar {
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.staff-table-identity > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.staff-table-identity strong {
+  overflow: hidden;
+  color: #413d48;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.staff-table-identity small,
+.staff-role small {
+  overflow: hidden;
+  color: #96919e;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avatar-lilac {
+  color: #6d5b9b;
+  background: #f0edf8;
+}
+
+.avatar-rose {
+  color: #a6606e;
+  background: #f8eff1;
+}
+
+.avatar-sage {
+  color: #62836a;
+  background: #edf4ee;
+}
+
+.avatar-sand {
+  color: #8b7148;
+  background: #f6f1e8;
+}
+
+.staff-role {
+  display: grid;
+  gap: 4px;
+}
+
+.staff-role strong {
+  color: #514c59;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.staff-services-cell {
+  max-width: 200px;
+  color: #625d68;
+  font-size: 9px !important;
+  line-height: 1.5;
+}
+
+.staff-days-cell {
+  max-width: 150px;
+  color: #77717f !important;
+  font-size: 9px !important;
+  white-space: normal;
+}
+
+.staff-status-badge {
+  display: inline-flex;
+  min-height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.staff-status-badge.is-active {
+  color: #42765f;
+  background: #edf5f0;
+}
+
+.staff-status-badge.is-inactive {
+  color: #77717f;
+  background: #f1eff3;
+}
+
+.staff-detail-link,
+.staff-card-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 7px;
+  border: 0;
+  border-radius: 5px;
+  color: #6d59a7;
+  background: transparent;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.staff-detail-link:hover,
+.staff-card-profile:hover {
+  background: #f3f0f8;
+}
+
+.staff-cards {
+  display: none;
+}
+
+.staff-card-item {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #eeedf1;
+  border-radius: 7px;
+}
+
+.staff-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.staff-card-contact {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  color: #77717f;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.staff-card-specialty {
+  margin: 8px 0;
+  color: #898491;
+  font-size: 9px;
+}
+
+.staff-card-meta {
+  display: flex;
+  gap: 13px;
+  color: #96919e;
+  font-size: 9px;
+}
+
+.staff-card-meta strong {
+  color: #514c59;
+  font-weight: 600;
+}
+
+.staff-card-profile {
+  margin: 8px 0 0 -7px;
+}
+
+@media (max-width: 1080px) {
+  .staff-management-table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 760px) {
+  .staff-table-responsive {
+    display: none;
+  }
+
+  .staff-cards {
+    display: grid;
+    gap: 9px;
+    padding: 12px;
+  }
+}
