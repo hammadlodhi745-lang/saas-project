@@ -8,14 +8,15 @@ import { AppointmentTable } from '../components/AppointmentTable'
 import { DashboardHeader } from '../components/DashboardHeader'
 import { EmptyState } from '../components/EmptyState'
 import { Sidebar } from '../components/Sidebar'
-import { salonProfile, todayDate } from '../data/dashboard'
-import type { Appointment, AppointmentStatus, SalonService } from '../data/dashboard'
+import { todayDate } from '../data/dashboard'
+import type { Appointment, AppointmentStatus, SalonProfile, SalonService } from '../data/dashboard'
 import type { Customer } from '../data/customers'
 import type { AppointmentBookingDraft } from '../data/booking'
 import type { StaffMember } from '../data/team'
 import './AppointmentsPage.css'
 
 type AppointmentsPageProps = {
+  profile: SalonProfile
   appointments: Appointment[]
   customers: Customer[]
   services: SalonService[]
@@ -32,6 +33,7 @@ type ActiveDialog = {
 } | null
 
 export function AppointmentsPage({
+  profile,
   appointments,
   customers,
   services,
@@ -123,9 +125,9 @@ export function AppointmentsPage({
 
   return (
     <div className="app-shell">
-      <Sidebar profile={salonProfile} appointmentCount={activeAppointmentsCount} />
+      <Sidebar profile={profile} appointmentCount={activeAppointmentsCount} />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} pageTitle="Appointments" />
+        <DashboardHeader profile={profile} pageTitle="Appointments" />
         <div className="dashboard-content appointments-page-content">
           <section className="appointments-page-heading" aria-labelledby="appointments-page-title">
             <div>

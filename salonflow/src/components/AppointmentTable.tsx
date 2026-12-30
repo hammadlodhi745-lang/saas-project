@@ -1,6 +1,8 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Appointment } from '../data/dashboard'
 import { formatAppointmentDate, formatAppointmentTime, formatDurationMinutes, getInitials } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './AppointmentTable.css'
 
 type AppointmentTableProps = {
@@ -12,20 +14,12 @@ function getStatusClass(status: Appointment['status']): string {
   return `status-${status.toLowerCase().replace(/\s+/g, '-')}`
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
-function AppointmentPrice({ appointment }: { appointment: Appointment }) {
+function AppointmentPrice({ appointment, currency }: { appointment: Appointment; currency: ReturnType<typeof useSalonCurrency> }) {
   const price = appointment.amount ?? appointment.servicePriceSnapshot
   if (price === null) return null
   return (
     <small className="management-price">
-      {formatCurrency(price)}
+      {formatCurrency(price, currency)}
       {appointment.serviceDurationMinutesSnapshot != null
         && ` · ${formatDurationMinutes(appointment.serviceDurationMinutesSnapshot)}`}
     </small>
@@ -33,6 +27,7 @@ function AppointmentPrice({ appointment }: { appointment: Appointment }) {
 }
 
 export function AppointmentTable({ appointments, onSelect }: AppointmentTableProps) {
+  const currency = useSalonCurrency()
   return (
     <div className="appointment-table-responsive">
       <table className="management-table">
@@ -61,7 +56,7 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
               </td>
               <td className="management-muted">
                 {appointment.service}
-                <AppointmentPrice appointment={appointment} />
+                <AppointmentPrice appointment={appointment} currency={currency} />
               </td>
               <td className="management-muted">{appointment.staff}</td>
               <td><span className={`status-pill ${getStatusClass(appointment.status)}`}>{appointment.status}</span></td>
@@ -87,7 +82,7 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
             <div className="appointment-card-meta">
               <span>
                 {appointment.service}
-                <AppointmentPrice appointment={appointment} />
+                <AppointmentPrice appointment={appointment} currency={currency} />
               </span>
               <span>{appointment.staff}</span>
             </div>

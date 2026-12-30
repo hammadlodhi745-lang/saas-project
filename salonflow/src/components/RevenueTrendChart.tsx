@@ -1,6 +1,8 @@
 import { BarChart3 } from 'lucide-react'
 import { formatAppointmentDate } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
 import type { ReportGranularity, RevenueBucket } from '../data/reports'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import { EmptyState } from './EmptyState'
 import './RevenueTrendChart.css'
 
@@ -9,16 +11,12 @@ type RevenueTrendChartProps = {
   granularity: ReportGranularity
 }
 
-function formatAxisCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    notation: amount >= 1000 ? 'compact' : 'standard',
-    maximumFractionDigits: amount >= 1000 ? 1 : 0,
-  }).format(amount)
+function formatAxisCurrency(amount: number, currency: ReturnType<typeof useSalonCurrency>): string {
+  return formatCurrency(amount, currency, amount >= 1000 ? 1 : 0, amount >= 1000 ? 'compact' : 'standard')
 }
 
 export function RevenueTrendChart({ buckets, granularity }: RevenueTrendChartProps) {
+  const currency = useSalonCurrency()
   const maximum = Math.max(0, ...buckets.map((bucket) => bucket.revenue))
   const scaleMaximum = maximum > 0 ? maximum : 1
   const maxPoints = 48
@@ -55,11 +53,11 @@ export function RevenueTrendChart({ buckets, granularity }: RevenueTrendChartPro
           <div
             className="report-chart"
             role="img"
-            aria-label={`${granularityLabel} revenue trend. Total revenue in the selected range is ${formatAxisCurrency(buckets.reduce((sum, bucket) => sum + bucket.revenue, 0))}.`}
+            aria-label={`${granularityLabel} revenue trend. Total revenue in the selected range is ${formatAxisCurrency(buckets.reduce((sum, bucket) => sum + bucket.revenue, 0), currency)}.`}
           >
             <div className="report-chart-y-labels" aria-hidden="true">
               {[1, 0.75, 0.5, 0.25, 0].map((ratio) => (
-                <span key={ratio}>{formatAxisCurrency(scaleMaximum * ratio)}</span>
+                <span key={ratio}>{formatAxisCurrency(scaleMaximum * ratio, currency)}</span>
               ))}
             </div>
             <svg className="report-chart-svg" viewBox="0 0 730 205" preserveAspectRatio="none" aria-hidden="true">

@@ -13,6 +13,8 @@ import {
 import type { Appointment } from '../data/dashboard'
 import { getCustomerActivity, getCustomerMetrics } from '../data/customers'
 import type { Customer, CustomerDraft, CustomerStatusOverride } from '../data/customers'
+import { formatCurrency } from '../data/formatCurrency'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './CustomerDialog.css'
 
 export type CustomerDialogMode = 'details' | 'add' | 'edit' | 'delete'
@@ -29,14 +31,6 @@ type CustomerDialogProps = {
   onDelete: () => void
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
 export function CustomerDialog({
   customer,
   customers,
@@ -48,6 +42,7 @@ export function CustomerDialog({
   onUpdateStatus,
   onDelete,
 }: CustomerDialogProps) {
+  const currency = useSalonCurrency()
   const [form, setForm] = useState<CustomerDraft>(() => ({
     name: customer?.name ?? '',
     email: customer?.email ?? '',
@@ -198,7 +193,7 @@ export function CustomerDialog({
             </div>
             <div className="customer-metric-grid">
               <article><span>Total visits</span><strong>{metrics.totalVisits}</strong></article>
-              <article><span>Total spend</span><strong>{formatCurrency(metrics.totalSpend)}</strong></article>
+              <article><span>Total spend</span><strong>{formatCurrency(metrics.totalSpend, currency)}</strong></article>
               <article><span>Last visit</span><strong>{metrics.lastVisit}</strong></article>
             </div>
             <section className="customer-history-section" aria-labelledby="customer-history-title">
@@ -216,7 +211,7 @@ export function CustomerDialog({
                       <li key={visit.id}>
                         <span className="history-date">{formatFullDate(visit.date)}</span>
                         <span className="history-service"><strong>{visit.service}</strong><small>{visit.staff}</small></span>
-                        <span className="history-amount">{formatCurrency(visit.amount)}</span>
+                        <span className="history-amount">{formatCurrency(visit.amount, currency)}</span>
                       </li>
                     ))}
                 </ul>

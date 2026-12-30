@@ -1,17 +1,11 @@
 import { ArrowUpRight, CalendarDays, CircleHelp, Clock3, Scissors, Settings2, UsersRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { formatAppointmentTime, formatDurationMinutes, getActiveServices, getInitials, salonProfile, todayDate } from '../data/dashboard'
-import type { Appointment, SalonService } from '../data/dashboard'
+import { formatAppointmentTime, formatDurationMinutes, getActiveServices, getInitials, todayDate } from '../data/dashboard'
+import type { Appointment, SalonProfile, SalonService } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import { EmptyState } from './EmptyState'
 import './WorkspaceSections.css'
-
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
 
 type CustomerSectionProps = {
   appointments: Appointment[]
@@ -60,6 +54,7 @@ type ServicesSectionProps = {
 }
 
 export function ServicesSection({ services }: ServicesSectionProps) {
+  const currency = useSalonCurrency()
   const activeServices = getActiveServices(services)
   return (
     <section className="panel workspace-panel" id="services" aria-labelledby="services-title">
@@ -78,7 +73,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
             <li className="workspace-list-item service-list-item" key={service.id}>
               <span className="service-name">{service.name}</span>
               <span className="service-duration"><Clock3 size={12} />{formatDurationMinutes(service.durationMinutes)}</span>
-              <strong className="service-price">{formatCurrency(service.price)}</strong>
+              <strong className="service-price">{formatCurrency(service.price, currency)}</strong>
             </li>
           ))}
         </ul>
@@ -87,7 +82,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   )
 }
 
-export function BusinessSettingsSection() {
+export function BusinessSettingsSection({ profile }: { profile: SalonProfile }) {
   return (
     <section className="panel workspace-panel" id="settings" aria-labelledby="settings-title">
       <div className="section-heading">
@@ -98,10 +93,11 @@ export function BusinessSettingsSection() {
         <Settings2 size={17} className="workspace-heading-icon" />
       </div>
       <dl className="profile-details">
-        <div><dt>Salon</dt><dd>{salonProfile.salonName}</dd></div>
-        <div><dt>Location</dt><dd>{salonProfile.location}</dd></div>
-        <div><dt>Owner</dt><dd>{salonProfile.ownerName}</dd></div>
+        <div><dt>Salon</dt><dd>{profile.salonName}</dd></div>
+        <div><dt>Location</dt><dd>{profile.location}</dd></div>
+        <div><dt>Owner</dt><dd>{profile.ownerName}</dd></div>
       </dl>
+      <Link className="text-link settings-summary-link" to="/settings">Configure business profile</Link>
     </section>
   )
 }

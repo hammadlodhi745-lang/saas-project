@@ -7,6 +7,9 @@ import { QuickActions } from './components/QuickActions'
 import { RevenueOverview } from './components/RevenueOverview'
 import { Sidebar } from './components/Sidebar'
 import { StatCard } from './components/StatCard'
+import { SalonCurrencyProvider } from './contexts/SalonCurrencyContext'
+import { useSalonCurrency } from './contexts/useSalonCurrency'
+import { formatCurrency } from './data/formatCurrency'
 import {
   BusinessSettingsSection,
   CustomerSection,
@@ -18,31 +21,35 @@ import { CustomersPage } from './pages/CustomersPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { TeamPage } from './pages/TeamPage'
 import { ReportsPage } from './pages/ReportsPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { validateAppointmentBooking } from './data/booking'
 import type { AppointmentBookingDraft } from './data/booking'
 import {
   appointments as sampleAppointments,
   getTodayLabel,
-  salonProfile,
   services as sampleServices,
   todayDate,
 } from './data/dashboard'
 import { formatAppointmentTime } from './data/dashboard'
-import type { Appointment, AvatarTone, SalonService, SalonServiceDraft } from './data/dashboard'
+import type { Appointment, AvatarTone, SalonProfile, SalonService, SalonServiceDraft } from './data/dashboard'
 import { getAutomaticCustomerActivity, customers as sampleCustomers } from './data/customers'
 import type { Customer, CustomerDraft, CustomerStatusOverride } from './data/customers'
 import { getBookableStaffForService, getCurrentTimeKey, getStaffAvatarLabel, getWorkingDay, isStaffAvailableAt, sampleStaffMembers } from './data/team'
 import type { StaffMember, StaffMemberDraft } from './data/team'
+import { createDefaultSalonSettings, getSalonProfile } from './data/settings'
+import type { SalonSettings } from './data/settings'
 import './App.css'
 
 type DashboardProps = {
+  profile: SalonProfile
   appointments: Appointment[]
   services: SalonService[]
   staffMembers: StaffMember[]
 }
 
-function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
-  const ownerFirstName = salonProfile.ownerName.trim().split(/\s+/)[0]
+function Dashboard({ profile, appointments, services, staffMembers }: DashboardProps) {
+  const currency = useSalonCurrency()
+  const ownerFirstName = profile.ownerName.trim().split(/\s+/)[0]
   const todayLabel = getTodayLabel()
   const today = getWorkingDay()
   const activeStaff = staffMembers.filter((staff) => staff.status === 'Active')
@@ -76,9 +83,9 @@ function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
 
   return (
     <div className="app-shell">
-      <Sidebar profile={salonProfile} appointmentCount={activeAppointmentsCount} />
+      <Sidebar profile={profile} appointmentCount={activeAppointmentsCount} />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} />
+        <DashboardHeader profile={profile} />
         <div className="dashboard-content" id="overview">
           <section className="welcome-row" aria-labelledby="welcome-title">
             <div>
@@ -108,7 +115,7 @@ function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
             />
             <StatCard
               label="Monthly revenue"
-              value="$24,680"
+              value={formatCurrency(24680, currency)}
               comparison="12.8%"
               detail="vs. last month"
               icon="revenue"
@@ -165,7 +172,7 @@ function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
             <ServicesSection services={services} />
           </section>
           <section className="dashboard-grid dashboard-grid-sections">
-            <BusinessSettingsSection />
+            <BusinessSettingsSection profile={profile} />
             <HelpSection />
           </section>
           <footer className="dashboard-footer">SalonFlow <span>·</span> Your business, beautifully in sync.</footer>
@@ -176,10 +183,15 @@ function Dashboard({ appointments, services, staffMembers }: DashboardProps) {
 }
 
 function App() {
+  const [salonSettings, setSalonSettings] = useState<SalonSettings>(createDefaultSalonSettings)
   const [appointmentRecords, setAppointmentRecords] = useState<Appointment[]>(sampleAppointments)
   const [serviceRecords, setServiceRecords] = useState<SalonService[]>(sampleServices)
   const [customerRecords, setCustomerRecords] = useState<Customer[]>(sampleCustomers)
   const [staffRecords, setStaffRecords] = useState<StaffMember[]>(sampleStaffMembers)
+  const profile = getSalonProfile(salonSettings)
+  const activeAppointmentsCount = appointmentRecords.filter((appointment) => (
+    appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
+  )).length
   const completedAppointmentIds = useRef(new Set<string>())
   const updateAppointment = (id: string, updates: Partial<Appointment>) => {
     setAppointmentRecords((currentAppointments) => currentAppointments.map((appointment) => (
@@ -356,12 +368,14 @@ function App() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
+    <SalonCurrencyProvider value={salonSettings.businessProfile.currency}>
+      <Routes>
+      <Route path="/" element={<Dashboard profile={profile} appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
       <Route
         path="/appointments"
         element={(
           <AppointmentsPage
+            profile={profile}
             appointments={appointmentRecords}
             customers={customerRecords}
             services={serviceRecords}
@@ -387,6 +401,7 @@ function App() {
         path="/customers"
         element={(
           <CustomersPage
+            profile={profile}
             customers={customerRecords}
             appointments={appointmentRecords}
             onAddCustomer={addCustomer}
@@ -400,6 +415,7 @@ function App() {
         path="/services"
         element={(
           <ServicesPage
+            profile={profile}
             services={serviceRecords}
             appointments={appointmentRecords}
             onAddService={addService}
@@ -412,6 +428,7 @@ function App() {
         path="/team"
         element={(
           <TeamPage
+            profile={profile}
             staffMembers={staffRecords}
             appointments={appointmentRecords}
             services={serviceRecords}
@@ -425,6 +442,7 @@ function App() {
         path="/reports"
         element={(
           <ReportsPage
+            profile={profile}
             appointments={appointmentRecords}
             customers={customerRecords}
             services={serviceRecords}
@@ -432,8 +450,20 @@ function App() {
           />
         )}
       />
-      <Route path="*" element={<Dashboard appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
-    </Routes>
+      <Route
+        path="/settings"
+        element={(
+          <SettingsPage
+            settings={salonSettings}
+            profile={profile}
+            appointmentCount={activeAppointmentsCount}
+            onSave={setSalonSettings}
+          />
+        )}
+      />
+      <Route path="*" element={<Dashboard profile={profile} appointments={appointmentRecords} services={serviceRecords} staffMembers={staffRecords} />} />
+      </Routes>
+    </SalonCurrencyProvider>
   )
 }
 

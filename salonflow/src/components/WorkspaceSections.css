@@ -105,6 +105,11 @@
   text-align: right;
 }
 
+.settings-summary-link {
+  display: inline-flex;
+  margin-top: 14px;
+}
+
 .help-description {
   margin: 15px 0 12px;
   color: #898491;

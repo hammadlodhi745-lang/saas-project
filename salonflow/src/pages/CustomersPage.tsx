@@ -7,13 +7,13 @@ import { CustomerTable } from '../components/CustomerTable'
 import { DashboardHeader } from '../components/DashboardHeader'
 import { EmptyState } from '../components/EmptyState'
 import { Sidebar } from '../components/Sidebar'
-import { salonProfile } from '../data/dashboard'
-import type { Appointment } from '../data/dashboard'
+import type { Appointment, SalonProfile } from '../data/dashboard'
 import { getCustomerActivity } from '../data/customers'
 import type { Customer, CustomerActivity, CustomerDraft, CustomerStatusOverride } from '../data/customers'
 import './CustomersPage.css'
 
 type CustomersPageProps = {
+  profile: SalonProfile
   customers: Customer[]
   appointments: Appointment[]
   onAddCustomer: (draft: CustomerDraft) => void
@@ -28,6 +28,7 @@ type ActiveDialog = {
 } | null
 
 export function CustomersPage({
+  profile,
   customers,
   appointments,
   onAddCustomer,
@@ -89,11 +90,11 @@ export function CustomersPage({
   return (
     <div className="app-shell">
       <Sidebar
-        profile={salonProfile}
+        profile={profile}
         appointmentCount={activeAppointmentsCount}
       />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} pageTitle="Customers" />
+        <DashboardHeader profile={profile} pageTitle="Customers" />
         <div className="dashboard-content customers-page-content">
           <section className="customers-page-heading" aria-labelledby="customers-page-title">
             <div>

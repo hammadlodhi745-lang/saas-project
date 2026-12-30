@@ -15,6 +15,8 @@ import {
   workingDays,
 } from '../data/team'
 import type { StaffMember, StaffMemberDraft, WorkingDay } from '../data/team'
+import { formatCurrency } from '../data/formatCurrency'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './StaffDialog.css'
 
 export type StaffDialogMode = 'details' | 'add' | 'edit' | 'delete'
@@ -47,14 +49,6 @@ function createForm(staff: StaffMember | null, services: SalonService[]): StaffM
   }
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
 function getStatusClass(status: Appointment['status']): string {
   return `status-${status.toLowerCase().replace(/\s+/g, '-')}`
 }
@@ -70,6 +64,7 @@ export function StaffDialog({
   onSave,
   onDelete,
 }: StaffDialogProps) {
+  const currency = useSalonCurrency()
   const [form, setForm] = useState<StaffMemberDraft>(() => createForm(staff, services))
   const [error, setError] = useState('')
 
@@ -450,7 +445,7 @@ export function StaffDialog({
                         <small>{formatAppointmentTime(appointment.time)} · {appointment.service}</small>
                       </span>
                       <span className={`status-pill ${getStatusClass(appointment.status)}`}>{appointment.status}</span>
-                      {appointment.amount !== null && <span className="staff-history-amount">{formatCurrency(appointment.amount)}</span>}
+                      {appointment.amount !== null &&                       <span className="staff-history-amount">{formatCurrency(appointment.amount, currency)}</span>}
                     </li>
                   ))}
                 </ul>

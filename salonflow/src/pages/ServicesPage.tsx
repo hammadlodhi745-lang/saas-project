@@ -7,11 +7,12 @@ import type { ServiceDialogMode } from '../components/ServiceDialog'
 import { ServiceFilters } from '../components/ServiceFilters'
 import { ServiceTable } from '../components/ServiceTable'
 import { Sidebar } from '../components/Sidebar'
-import { getActiveServices, salonProfile } from '../data/dashboard'
-import type { Appointment, SalonService, SalonServiceDraft, ServiceCategory } from '../data/dashboard'
+import { getActiveServices } from '../data/dashboard'
+import type { Appointment, SalonProfile, SalonService, SalonServiceDraft, ServiceCategory } from '../data/dashboard'
 import './ServicesPage.css'
 
 type ServicesPageProps = {
+  profile: SalonProfile
   services: SalonService[]
   appointments: Appointment[]
   onAddService: (draft: SalonServiceDraft) => void
@@ -25,6 +26,7 @@ type ActiveDialog = {
 } | null
 
 export function ServicesPage({
+  profile,
   services,
   appointments,
   onAddService,
@@ -79,9 +81,9 @@ export function ServicesPage({
 
   return (
     <div className="app-shell">
-      <Sidebar profile={salonProfile} appointmentCount={activeAppointmentCount} />
+      <Sidebar profile={profile} appointmentCount={activeAppointmentCount} />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} pageTitle="Services" />
+        <DashboardHeader profile={profile} pageTitle="Services" />
         <div className="dashboard-content services-page-content">
           <section className="services-page-heading" aria-labelledby="services-page-title">
             <div>

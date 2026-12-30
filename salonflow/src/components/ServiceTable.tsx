@@ -1,20 +1,14 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import { formatDurationMinutes } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
 import type { SalonService } from '../data/dashboard'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './ServiceTable.css'
 
 type ServiceTableProps = {
   services: SalonService[]
   onEdit: (service: SalonService) => void
   onDelete: (service: SalonService) => void
-}
-
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
 }
 
 function ServiceActions({
@@ -45,6 +39,7 @@ function ServiceActions({
 }
 
 export function ServiceTable({ services, onEdit, onDelete }: ServiceTableProps) {
+  const currency = useSalonCurrency()
   return (
     <>
       <div className="service-table-responsive">
@@ -69,7 +64,7 @@ export function ServiceTable({ services, onEdit, onDelete }: ServiceTableProps) 
                   </div>
                 </td>
                 <td>{service.category}</td>
-                <td className="service-table-price">{formatCurrency(service.price)}</td>
+                <td className="service-table-price">{formatCurrency(service.price, currency)}</td>
                 <td>{formatDurationMinutes(service.durationMinutes)}</td>
                 <td>
                   <span className={`service-status-badge ${service.status === 'Active' ? 'is-active' : 'is-inactive'}`}>
@@ -98,7 +93,7 @@ export function ServiceTable({ services, onEdit, onDelete }: ServiceTableProps) 
             </header>
             <p className="service-card-description">{service.description}</p>
             <div className="service-card-details">
-              <span>Price <strong>{formatCurrency(service.price)}</strong></span>
+              <span>Price <strong>{formatCurrency(service.price, currency)}</strong></span>
               <span>Duration <strong>{formatDurationMinutes(service.durationMinutes)}</strong></span>
             </div>
             <ServiceActions service={service} onEdit={onEdit} onDelete={onDelete} />

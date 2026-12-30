@@ -32,6 +32,7 @@ export function Sidebar({ profile, appointmentCount }: SidebarProps) {
     || location.pathname === '/customers'
     || location.pathname === '/services'
     || location.pathname === '/reports'
+    || location.pathname === '/settings'
   const activeHref = onManagementPage ? location.pathname : location.hash || '#overview'
   const getDestination = (href: string) => (
     href.startsWith('#') && onManagementPage ? `/${href}` : href
@@ -45,7 +46,11 @@ export function Sidebar({ profile, appointmentCount }: SidebarProps) {
       </Link>
 
       <div className="location-switcher">
-        <span className="location-initial" aria-hidden="true">{getInitials(profile.salonName)}</span>
+        <span className="location-initial" aria-hidden="true">
+          {profile.logoDataUrl
+            ? <img src={profile.logoDataUrl} alt="" />
+            : getInitials(profile.salonName)}
+        </span>
         <span className="location-label">
           <span>{profile.salonName}</span>
           <small>{profile.location}</small>
@@ -71,7 +76,7 @@ export function Sidebar({ profile, appointmentCount }: SidebarProps) {
       <div className="sidebar-label sidebar-label-spaced">MANAGE</div>
       <nav className="sidebar-nav" aria-label="Management navigation">
         <Link className={`sidebar-link${activeHref === '/team' || activeHref === '#team' ? ' is-active' : ''}`} to={onManagementPage ? '/team' : '#team'} aria-current={activeHref === '/team' || activeHref === '#team' ? 'page' : undefined}><UsersRound size={18} strokeWidth={1.8} /><span>Team</span></Link>
-        <Link className={`sidebar-link${activeHref === '#settings' ? ' is-active' : ''}`} to={getDestination('#settings')} aria-current={activeHref === '#settings' ? 'page' : undefined}><Settings2 size={18} strokeWidth={1.8} /><span>Settings</span></Link>
+        <Link className={`sidebar-link${activeHref === '/settings' ? ' is-active' : ''}`} to="/settings" aria-current={activeHref === '/settings' ? 'page' : undefined}><Settings2 size={18} strokeWidth={1.8} /><span>Settings</span></Link>
       </nav>
 
       <div className="sidebar-bottom">

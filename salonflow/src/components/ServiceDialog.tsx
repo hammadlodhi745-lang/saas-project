@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { serviceCategories } from '../data/dashboard'
 import type { SalonService, SalonServiceDraft, ServiceCategory, ServiceStatus } from '../data/dashboard'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './ServiceDialog.css'
 
 export type ServiceDialogMode = 'add' | 'edit' | 'delete'
@@ -44,6 +45,7 @@ export function ServiceDialog({
   onSave,
   onDelete,
 }: ServiceDialogProps) {
+  const currency = useSalonCurrency()
   const [form, setForm] = useState<ServiceForm>(() => createForm(service))
   const [error, setError] = useState('')
 
@@ -82,7 +84,7 @@ export function ServiceDialog({
       return
     }
     if (!form.price.trim() || !Number.isFinite(price) || price <= 0) {
-      setError('Enter a price greater than $0.')
+      setError('Enter a price greater than zero.')
       return
     }
     if (
@@ -182,7 +184,7 @@ export function ServiceDialog({
             </div>
             <div className="service-form-row">
               <label>
-                Price (USD)
+                Price ({currency})
                 <input
                   type="number"
                   min="0.01"

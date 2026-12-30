@@ -5,6 +5,7 @@ export type SalonProfile = {
   salonName: string
   location: string
   ownerName: string
+  logoDataUrl?: string
 }
 
 export type AvatarTone = 'lilac' | 'rose' | 'sage' | 'sand'

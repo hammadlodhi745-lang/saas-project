@@ -14,6 +14,8 @@ import type { Customer, CustomerDraft } from '../data/customers'
 import { getBookableStaffForService } from '../data/team'
 import type { StaffMember } from '../data/team'
 import type { SalonService } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './AppointmentBookingDialog.css'
 
 type AppointmentBookingDialogProps = {
@@ -29,14 +31,6 @@ type CustomerForm = CustomerDraft
 
 const emptyCustomer: CustomerForm = { name: '', email: '', phone: '' }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
 export function AppointmentBookingDialog({
   appointments,
   customers,
@@ -45,6 +39,7 @@ export function AppointmentBookingDialog({
   onClose,
   onCreate,
 }: AppointmentBookingDialogProps) {
+  const currency = useSalonCurrency()
   const [step, setStep] = useState<'details' | 'review'>('details')
   const [customerChoice, setCustomerChoice] = useState('')
   const [newCustomer, setNewCustomer] = useState<CustomerForm>(emptyCustomer)
@@ -300,7 +295,7 @@ export function AppointmentBookingDialog({
                 )}
               </label>
               <label className="booking-field">
-                <span>Booking price (USD)</span>
+                <span>Booking price ({currency})</span>
                 <input
                   aria-label="Booking price"
                   type="number"
@@ -314,7 +309,7 @@ export function AppointmentBookingDialog({
                   }}
                   required
                 />
-                {selectedService && <small className="booking-field-hint">Service price: {formatCurrency(selectedService.price)}</small>}
+                {selectedService && <small className="booking-field-hint">Service price: {formatCurrency(selectedService.price, currency)}</small>}
               </label>
               <div className="booking-duration">
                 <span>Duration</span>
@@ -352,7 +347,7 @@ export function AppointmentBookingDialog({
               <div><dt>Team member</dt><dd>{selectedStaff?.name}</dd></div>
               <div><dt>Date &amp; time</dt><dd>{formatFullDate(date)} · {formatAppointmentTime(time)}</dd></div>
               <div><dt>Duration</dt><dd>{selectedService ? formatDurationMinutes(selectedService.durationMinutes) : ''}</dd></div>
-              <div><dt>Price</dt><dd>{formatCurrency(Number(price))}</dd></div>
+              <div><dt>Price</dt><dd>{formatCurrency(Number(price), currency)}</dd></div>
               {notes.trim() && <div className="booking-summary-notes"><dt>Notes</dt><dd>{notes.trim()}</dd></div>}
             </dl>
             {error && <p className="booking-error" role="alert">{error}</p>}

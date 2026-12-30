@@ -5,9 +5,10 @@ import { DashboardHeader } from '../components/DashboardHeader'
 import { ReportMetricCard } from '../components/ReportMetricCard'
 import { RevenueTrendChart } from '../components/RevenueTrendChart'
 import { Sidebar } from '../components/Sidebar'
-import { salonProfile, todayDate } from '../data/dashboard'
-import type { Appointment, SalonService } from '../data/dashboard'
+import { todayDate } from '../data/dashboard'
+import type { Appointment, SalonProfile, SalonService } from '../data/dashboard'
 import type { Customer } from '../data/customers'
+import { formatCurrency } from '../data/formatCurrency'
 import {
   buildReportsCsv,
   getDefaultReportRange,
@@ -16,28 +17,23 @@ import {
 } from '../data/reports'
 import type { ReportDateRange, ReportGranularity } from '../data/reports'
 import type { StaffMember } from '../data/team'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './ReportsPage.css'
 
 type ReportsPageProps = {
+  profile: SalonProfile
   appointments: Appointment[]
   customers: Customer[]
   services: SalonService[]
   staffMembers: StaffMember[]
 }
 
-function formatCurrency(amount: number, maximumFractionDigits = 0): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits,
-  }).format(amount)
-}
-
-export function ReportsPage({ appointments, customers, services, staffMembers }: ReportsPageProps) {
+export function ReportsPage({ profile, appointments, customers, services, staffMembers }: ReportsPageProps) {
+  const currency = useSalonCurrency()
   const [range, setRange] = useState<ReportDateRange>(() => getDefaultReportRange())
   const [granularity, setGranularity] = useState<ReportGranularity>('monthly')
   const rangeIsValid = isValidReportRange(range)
-  const data = getReportsData(appointments, customers, services, staffMembers, range, granularity)
+  const data = getReportsData(appointments, customers, services, staffMembers, range, granularity, currency)
   const activeAppointmentsCount = appointments.filter((appointment) => (
     appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
   )).length
@@ -95,7 +91,7 @@ export function ReportsPage({ appointments, customers, services, staffMembers }:
 
   const exportCsv = () => {
     if (!rangeIsValid) return
-    const csv = buildReportsCsv(data, range)
+    const csv = buildReportsCsv(data, range, currency)
     const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
@@ -117,9 +113,9 @@ export function ReportsPage({ appointments, customers, services, staffMembers }:
 
   return (
     <div className="app-shell">
-      <Sidebar profile={salonProfile} appointmentCount={activeAppointmentsCount} />
+      <Sidebar profile={profile} appointmentCount={activeAppointmentsCount} />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} pageTitle="Reports" />
+        <DashboardHeader profile={profile} pageTitle="Reports" />
         <div className="dashboard-content reports-page-content">
           <section className="reports-page-heading" aria-labelledby="reports-page-title">
             <div>
@@ -178,7 +174,7 @@ export function ReportsPage({ appointments, customers, services, staffMembers }:
           <section className="report-metrics-grid" aria-label="Overview metrics">
             <ReportMetricCard
               label="Total revenue"
-              value={formatCurrency(data.revenue)}
+              value={formatCurrency(data.revenue, currency)}
               detail={`${data.completedAppointments} completed ${data.completedAppointments === 1 ? 'visit' : 'visits'} in range`}
               icon="revenue"
             />
@@ -204,7 +200,7 @@ export function ReportsPage({ appointments, customers, services, staffMembers }:
             />
             <ReportMetricCard
               label="Average appointment value"
-              value={data.averageAppointmentValue === null ? '—' : formatCurrency(data.averageAppointmentValue, 2)}
+              value={data.averageAppointmentValue === null ? '—' : formatCurrency(data.averageAppointmentValue, currency, 2)}
               detail="Average of completed visits with a saved amount"
               icon="average"
             />

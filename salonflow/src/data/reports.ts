@@ -1,6 +1,8 @@
 import { formatAppointmentDate, getDateKey } from './dashboard'
 import type { Appointment, SalonService } from './dashboard'
 import type { Customer, CustomerHistoryEntry } from './customers'
+import { formatCurrency } from './formatCurrency'
+import type { CurrencyCode } from './settings'
 import type { StaffMember } from './team'
 
 export type ReportGranularity = 'daily' | 'weekly' | 'monthly'
@@ -214,6 +216,7 @@ export function getReportsData(
   staffMembers: readonly StaffMember[],
   range: ReportDateRange,
   granularity: ReportGranularity,
+  currency: CurrencyCode = 'USD',
 ): ReportsData {
   const selectedRange = isValidReportRange(range)
     ? range
@@ -269,7 +272,7 @@ export function getReportsData(
       label,
       value: stats.revenueCents / 100,
       count: stats.count,
-      valueLabel: `$${(stats.revenueCents / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`,
+      valueLabel: formatCurrency(stats.revenueCents / 100, currency),
       detail: `${stats.count} completed ${stats.count === 1 ? 'appointment' : 'appointments'}`,
     }))
     .sort((first, second) => second.value - first.value || first.label.localeCompare(second.label))
@@ -298,7 +301,7 @@ export function getReportsData(
       label: stats.name,
       value: stats.revenueCents / 100,
       count: stats.count,
-      valueLabel: `$${(stats.revenueCents / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`,
+      valueLabel: formatCurrency(stats.revenueCents / 100, currency),
       detail: `${stats.count} completed ${stats.count === 1 ? 'appointment' : 'appointments'}`,
     }))
     .sort((first, second) => second.value - first.value || first.label.localeCompare(second.label))
@@ -324,7 +327,7 @@ export function getReportsData(
       label: stats.name,
       value: stats.revenueCents / 100,
       count: stats.visits,
-      valueLabel: `$${(stats.revenueCents / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`,
+      valueLabel: formatCurrency(stats.revenueCents / 100, currency),
       detail: `${stats.visits} completed ${stats.visits === 1 ? 'visit' : 'visits'}`,
     }))
     .sort((first, second) => second.value - first.value || first.label.localeCompare(second.label))
@@ -356,9 +359,13 @@ function escapeCsv(value: string | number | null): string {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
-export function buildReportsCsv(data: ReportsData, range: ReportDateRange): string {
+export function buildReportsCsv(
+  data: ReportsData,
+  range: ReportDateRange,
+  currency: CurrencyCode = 'USD',
+): string {
   const rows: (string | number | null)[][] = [
-    ['Section', 'Date / period', 'Status', 'Customer', 'Service', 'Staff', 'Appointments', 'Revenue (USD)'],
+    ['Section', 'Date / period', 'Status', 'Customer', 'Service', 'Staff', 'Appointments', `Revenue (${currency})`],
     ['Range', `${range.from} to ${range.to}`, null, null, null, null, null, null],
     ['Revenue trend', null, null, null, null, null, data.completedAppointments, data.revenue],
     ...data.revenueTrend.map((bucket) => [

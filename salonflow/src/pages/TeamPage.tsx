@@ -7,12 +7,12 @@ import type { StaffDialogMode } from '../components/StaffDialog'
 import { StaffTable } from '../components/StaffTable'
 import { TeamFilters } from '../components/TeamFilters'
 import { Sidebar } from '../components/Sidebar'
-import { salonProfile } from '../data/dashboard'
-import type { Appointment, SalonService } from '../data/dashboard'
+import type { Appointment, SalonProfile, SalonService } from '../data/dashboard'
 import type { StaffMember, StaffMemberDraft, StaffStatus } from '../data/team'
 import './TeamPage.css'
 
 type TeamPageProps = {
+  profile: SalonProfile
   staffMembers: StaffMember[]
   appointments: Appointment[]
   services: SalonService[]
@@ -27,6 +27,7 @@ type ActiveDialog = {
 } | null
 
 export function TeamPage({
+  profile,
   staffMembers,
   appointments,
   services,
@@ -82,9 +83,9 @@ export function TeamPage({
 
   return (
     <div className="app-shell">
-      <Sidebar profile={salonProfile} appointmentCount={activeAppointmentCount} />
+      <Sidebar profile={profile} appointmentCount={activeAppointmentCount} />
       <main className="main-content">
-        <DashboardHeader profile={salonProfile} pageTitle="Team" />
+        <DashboardHeader profile={profile} pageTitle="Team" />
         <div className="dashboard-content team-page-content">
           <section className="team-page-heading" aria-labelledby="team-page-title">
             <div>

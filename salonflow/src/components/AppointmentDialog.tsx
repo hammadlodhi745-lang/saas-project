@@ -7,7 +7,9 @@ import {
   formatAppointmentTime,
   todayDate,
 } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
 import type { Appointment } from '../data/dashboard'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './AppointmentDialog.css'
 
 export type AppointmentDialogMode = 'details' | 'reschedule' | 'cancel' | 'complete'
@@ -26,14 +28,6 @@ function getStatusClass(status: Appointment['status']): string {
   return `status-${status.toLowerCase().replace(/\s+/g, '-')}`
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
 export function AppointmentDialog({
   appointment,
   mode,
@@ -43,6 +37,7 @@ export function AppointmentDialog({
   onConfirmCancel,
   onConfirmComplete,
 }: AppointmentDialogProps) {
+  const currency = useSalonCurrency()
   const [date, setDate] = useState(appointment.date)
   const [time, setTime] = useState(appointment.time)
   const [amount, setAmount] = useState(() => {
@@ -70,7 +65,7 @@ export function AppointmentDialog({
     event.preventDefault()
     const finalAmount = Number(amount)
     if (!amount.trim() || !Number.isFinite(finalAmount) || finalAmount <= 0) {
-      setError('Enter an amount greater than $0.')
+      setError('Enter an amount greater than zero.')
       return
     }
     if (!onConfirmComplete(finalAmount)) {
@@ -120,10 +115,10 @@ export function AppointmentDialog({
                 <div><dt>Duration</dt><dd>{formatDurationMinutes(appointment.serviceDurationMinutesSnapshot)}</dd></div>
               )}
               {appointment.status === 'Completed' && appointment.amount !== null && (
-                <div><dt>Amount paid</dt><dd>{formatCurrency(appointment.amount)}</dd></div>
+                <div><dt>Amount paid</dt><dd>{formatCurrency(appointment.amount, currency)}</dd></div>
               )}
               {appointment.status !== 'Completed' && appointment.servicePriceSnapshot !== null && (
-                <div><dt>Booking price</dt><dd>{formatCurrency(appointment.servicePriceSnapshot)}</dd></div>
+                <div><dt>Booking price</dt><dd>{formatCurrency(appointment.servicePriceSnapshot, currency)}</dd></div>
               )}
               <div><dt>Staff member</dt><dd>{appointment.staff}</dd></div>
               <div><dt><Phone size={14} /> Phone</dt><dd>{appointment.phone}</dd></div>
@@ -191,7 +186,7 @@ export function AppointmentDialog({
                 : `Record the final amount for ${appointment.client}’s ${appointment.service}. No customer profile is linked, so the amount will be saved only on this appointment.`}
             </p>
             <label>
-              <span>Amount received ($)</span>
+              <span>Amount received ({currency})</span>
               <input
                 type="number"
                 min="0.01"

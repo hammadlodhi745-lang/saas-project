@@ -1,7 +1,9 @@
 import { ArrowUpRight } from 'lucide-react'
 import { getInitials } from '../data/dashboard'
+import { formatCurrency } from '../data/formatCurrency'
 import { getCustomerActivity, getCustomerMetrics, getCustomerStatusSource } from '../data/customers'
 import type { Customer } from '../data/customers'
+import { useSalonCurrency } from '../contexts/useSalonCurrency'
 import './CustomerTable.css'
 
 type CustomerTableProps = {
@@ -9,19 +11,12 @@ type CustomerTableProps = {
   onSelect: (customer: Customer) => void
 }
 
-function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)
-}
-
 function getActivityClass(activity: string): string {
   return `customer-activity-badge activity-${activity.toLowerCase()}`
 }
 
 export function CustomerTable({ customers, onSelect }: CustomerTableProps) {
+  const currency = useSalonCurrency()
   return (
     <div className="customer-table-responsive">
       <table className="customer-management-table">
@@ -59,7 +54,7 @@ export function CustomerTable({ customers, onSelect }: CustomerTableProps) {
                   <small className="customer-status-origin">{getCustomerStatusSource(customer)}</small>
                 </td>
                 <td className="customer-table-number">{metrics.totalVisits}</td>
-                <td className="customer-table-number">{formatCurrency(metrics.totalSpend)}</td>
+                <td className="customer-table-number">{formatCurrency(metrics.totalSpend, currency)}</td>
                 <td className="customer-table-muted">{metrics.lastVisit}</td>
                 <td><button className="customer-detail-link" type="button" onClick={() => onSelect(customer)}>View <ArrowUpRight size={13} /></button></td>
               </tr>
@@ -89,7 +84,7 @@ export function CustomerTable({ customers, onSelect }: CustomerTableProps) {
               </div>
               <div className="customer-card-stats">
                 <span><strong>{metrics.totalVisits}</strong> visits</span>
-                <span><strong>{formatCurrency(metrics.totalSpend)}</strong> spent</span>
+                <span><strong>{formatCurrency(metrics.totalSpend, currency)}</strong> spent</span>
                 <span>Last visit: {metrics.lastVisit}</span>
               </div>
               <button className="customer-card-details" type="button" onClick={() => onSelect(customer)}>View profile <ArrowUpRight size={13} /></button>
