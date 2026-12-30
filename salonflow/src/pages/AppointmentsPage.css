@@ -1,0 +1,133 @@
+.appointments-page-content {
+  max-width: 1360px;
+}
+
+.appointments-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 21px;
+}
+
+.appointments-page-heading .eyebrow {
+  margin-bottom: 8px;
+  color: #918c99;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.appointments-page-heading h1 {
+  margin: 0;
+  color: #2a2731;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 2.1vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.appointments-page-heading .welcome-copy {
+  margin-top: 7px;
+}
+
+.appointments-total {
+  margin-bottom: 2px;
+  padding: 7px 9px;
+  border: 1px solid #e9e6ef;
+  border-radius: 5px;
+  color: #6d59a7;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.appointment-management-panel {
+  overflow: hidden;
+}
+
+.appointment-results-heading {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 17px;
+}
+
+.appointment-results-heading strong {
+  color: #514c59;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.appointment-results-heading span {
+  color: #a09ba7;
+  font-size: 9px;
+}
+
+.appointment-empty-result {
+  display: grid;
+  justify-items: center;
+  border-top: 1px solid #f1eff3;
+  padding-bottom: 22px;
+}
+
+.clear-empty-filters {
+  padding: 7px 10px;
+  border: 1px solid #e9e6ef;
+  border-radius: 5px;
+  color: #6d59a7;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-empty-filters:hover {
+  background: #f8f7fa;
+}
+
+.appointments-session-note {
+  margin: 12px 2px 0;
+  color: #a09ba7;
+  font-size: 9px;
+}
+
+@media (max-width: 760px) {
+  .appointments-page-content {
+    padding-top: 23px;
+  }
+
+  .appointments-page-heading {
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .appointments-page-heading {
+    gap: 8px;
+  }
+
+  .appointments-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .appointments-page-heading .welcome-copy {
+    max-width: 245px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .appointments-total {
+    padding: 6px 7px;
+    font-size: 9px;
+  }
+
+  .appointment-results-heading {
+    padding: 0 13px;
+  }
+}

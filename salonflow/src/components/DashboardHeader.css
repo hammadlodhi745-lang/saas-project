@@ -1,0 +1,87 @@
+.topbar {
+  display: flex;
+  height: 65px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 38px;
+  border-bottom: 1px solid #eeedf1;
+  background: #fff;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #96929e;
+  font-size: 11px;
+}
+
+.breadcrumb-divider {
+  color: #cbc8d0;
+}
+
+.breadcrumb strong {
+  color: #46424e;
+  font-weight: 600;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.topbar-icon {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: #77727f;
+  background: transparent;
+  cursor: pointer;
+}
+
+.topbar-icon:hover {
+  color: #534574;
+  background: #f6f4fa;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #bd6d6a;
+}
+
+.topbar-divider {
+  width: 1px;
+  height: 22px;
+  background: #eeedf1;
+}
+
+.topbar-location {
+  color: #5f5b67;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: 52px;
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 440px) {
+  .topbar-location,
+  .topbar-divider {
+    display: none;
+  }
+}

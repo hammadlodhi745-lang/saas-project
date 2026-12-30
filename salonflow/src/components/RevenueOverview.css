@@ -1,0 +1,168 @@
+.panel {
+  min-width: 0;
+  border: 1px solid #eeedf1;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.revenue-panel {
+  padding: 21px 22px 15px;
+}
+
+.panel-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #a09ba7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.panel h2,
+.section-heading h2 {
+  margin: 0;
+  color: #2d2a34;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.period-select {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid #eeedf1;
+  border-radius: 5px;
+  color: #77727e;
+  background: #fff;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.period-select:hover {
+  background: #f9f8fb;
+}
+
+.revenue-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.revenue-summary strong {
+  color: #292630;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+}
+
+.revenue-comparison {
+  color: #58856c;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.revenue-caption {
+  color: #a09ba7;
+  font-size: 9px;
+}
+
+.chart {
+  position: relative;
+  height: 190px;
+  margin-top: 12px;
+  padding-left: 37px;
+}
+
+.chart-y-labels {
+  position: absolute;
+  inset: 0 auto 15px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #a09ba7;
+  font-size: 8px;
+}
+
+.chart-plot {
+  display: block;
+  width: 100%;
+  height: 165px;
+  overflow: visible;
+}
+
+.chart-gridline {
+  stroke: #efedf2;
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.chart-line {
+  fill: none;
+  stroke: #806cba;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-endpoint {
+  fill: #fff;
+  stroke: #806cba;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.chart-x-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 2px 0;
+  color: #a09ba7;
+  font-size: 8px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 13px 0 0 37px;
+  color: #77727f;
+  font-size: 9px;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #806cba;
+}
+
+@media (max-width: 480px) {
+  .revenue-panel {
+    padding: 17px 14px 14px;
+  }
+
+  .chart {
+    height: 170px;
+    padding-left: 31px;
+  }
+
+  .chart-plot {
+    height: 147px;
+  }
+
+  .chart-legend {
+    margin-left: 31px;
+  }
+}

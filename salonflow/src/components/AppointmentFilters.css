@@ -1,0 +1,128 @@
+.appointment-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 13px;
+}
+
+.appointment-search {
+  display: flex;
+  min-width: 200px;
+  height: 36px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #eeedf1;
+  border-radius: 6px;
+  color: #898491;
+}
+
+.appointment-search:focus-within,
+.date-input-wrap:focus-within {
+  border-color: #b8acd7;
+  box-shadow: 0 0 0 2px rgb(120 99 189 / 10%);
+}
+
+.appointment-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #45414c;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+}
+
+.appointment-search input::placeholder {
+  color: #a09ba7;
+}
+
+.appointment-filter-control {
+  display: grid;
+  gap: 4px;
+  color: #898491;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.appointment-filter-control select {
+  width: 142px;
+  height: 36px;
+  padding: 0 9px;
+  border: 1px solid #eeedf1;
+  border-radius: 6px;
+  color: #5d5965;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+}
+
+.date-input-wrap {
+  display: flex;
+  width: 150px;
+  height: 36px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 8px;
+  border: 1px solid #eeedf1;
+  border-radius: 6px;
+  color: #898491;
+}
+
+.date-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #5d5965;
+  background: transparent;
+  font: inherit;
+  font-size: 10px;
+}
+
+.clear-filters-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  align-self: end;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  color: #716a7e;
+  background: transparent;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.clear-filters-button:hover {
+  background: #f5f3f8;
+}
+
+@media (max-width: 760px) {
+  .appointment-filters {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .appointment-search {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .appointment-filter-control {
+    flex: 1;
+  }
+
+  .appointment-filter-control select,
+  .date-input-wrap {
+    width: 100%;
+  }
+
+  .clear-filters-button {
+    align-self: end;
+  }
+}

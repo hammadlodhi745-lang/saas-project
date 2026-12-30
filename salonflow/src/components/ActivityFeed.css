@@ -1,0 +1,113 @@
+.activity-panel {
+  padding: 21px 19px 0;
+}
+
+.activity-menu {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 5px;
+  color: #8d8795;
+  font-size: 20px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.activity-menu:hover {
+  background: #f6f4f8;
+}
+
+.activity-list {
+  margin-top: 15px;
+}
+
+.activity-item {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #f1eff3;
+}
+
+.activity-avatar {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.activity-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.activity-copy p {
+  overflow: hidden;
+  color: #77727f;
+  font-size: 9px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activity-copy strong {
+  color: #45414c;
+  font-weight: 600;
+}
+
+.activity-copy time {
+  display: block;
+  margin-top: 3px;
+  color: #a09ba7;
+  font-size: 8px;
+}
+
+.activity-type {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.activity-type-incoming {
+  color: #6f5ca7;
+  background: #f0edf7;
+}
+
+.activity-type-outgoing {
+  color: #63866d;
+  background: #edf4ee;
+}
+
+.activity-type-review {
+  color: #a17c4d;
+  background: #f8f2e7;
+}
+
+.activity-footer {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #f1eff3;
+  color: #6d59a7;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.activity-footer span {
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .activity-panel {
+    padding: 18px 17px 0;
+  }
+}
