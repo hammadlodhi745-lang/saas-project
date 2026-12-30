@@ -14,7 +14,11 @@ function getStatusClass(status: Appointment['status']): string {
 
 export function AppointmentList({ appointments: allAppointments }: AppointmentListProps) {
   const appointments = allAppointments.filter(
-    (appointment) => appointment.date === todayDate && appointment.status !== 'Cancelled',
+    (appointment) => (
+      appointment.date === todayDate
+      && appointment.status !== 'Cancelled'
+      && appointment.status !== 'Completed'
+    ),
   )
 
   return (

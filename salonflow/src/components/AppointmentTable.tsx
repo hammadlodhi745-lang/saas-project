@@ -12,6 +12,14 @@ function getStatusClass(status: Appointment['status']): string {
   return `status-${status.toLowerCase().replace(/\s+/g, '-')}`
 }
 
+function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount)
+}
+
 export function AppointmentTable({ appointments, onSelect }: AppointmentTableProps) {
   return (
     <div className="appointment-table-responsive">
@@ -39,7 +47,10 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
                   <span>{appointment.client}</span>
                 </span>
               </td>
-              <td className="management-muted">{appointment.service}</td>
+              <td className="management-muted">
+                {appointment.service}
+                {appointment.amount !== null && <small className="management-price">{formatCurrency(appointment.amount)}</small>}
+              </td>
               <td className="management-muted">{appointment.staff}</td>
               <td><span className={`status-pill ${getStatusClass(appointment.status)}`}>{appointment.status}</span></td>
               <td><button className="appointment-detail-link" type="button" onClick={() => onSelect(appointment)}>Details <ArrowUpRight size={13} /></button></td>
@@ -62,7 +73,11 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
               <strong>{appointment.client}</strong>
             </div>
             <div className="appointment-card-meta">
-              <span>{appointment.service}</span><span>{appointment.staff}</span>
+              <span>
+                {appointment.service}
+                {appointment.amount !== null && <small className="management-price">{formatCurrency(appointment.amount)}</small>}
+              </span>
+              <span>{appointment.staff}</span>
             </div>
             <button className="appointment-card-details" type="button" onClick={() => onSelect(appointment)}>View details <ArrowUpRight size={13} /></button>
           </article>

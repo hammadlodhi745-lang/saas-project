@@ -7,7 +7,7 @@ import { AppointmentTable } from '../components/AppointmentTable'
 import { DashboardHeader } from '../components/DashboardHeader'
 import { EmptyState } from '../components/EmptyState'
 import { Sidebar } from '../components/Sidebar'
-import { salonProfile } from '../data/dashboard'
+import { salonProfile, todayDate } from '../data/dashboard'
 import type { Appointment, AppointmentStatus } from '../data/dashboard'
 import './AppointmentsPage.css'
 
@@ -15,6 +15,7 @@ type AppointmentsPageProps = {
   appointments: Appointment[]
   onReschedule: (id: string, date: string, time: string) => void
   onCancel: (id: string) => void
+  onComplete: (id: string, amount: number) => boolean
 }
 
 type ActiveDialog = {
@@ -22,7 +23,7 @@ type ActiveDialog = {
   mode: AppointmentDialogMode
 } | null
 
-export function AppointmentsPage({ appointments, onReschedule, onCancel }: AppointmentsPageProps) {
+export function AppointmentsPage({ appointments, onReschedule, onCancel, onComplete }: AppointmentsPageProps) {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<AppointmentStatus | 'all'>('all')
   const [date, setDate] = useState('')
@@ -42,7 +43,9 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel }: Appoi
       ))
   }, [appointments, date, search, status])
 
-  const activeAppointmentsCount = appointments.filter((appointment) => appointment.status !== 'Cancelled').length
+  const activeAppointmentsCount = appointments.filter((appointment) => (
+    appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
+  )).length
   const selectedAppointment = activeDialog
     ? appointments.find((appointment) => appointment.id === activeDialog.appointmentId)
     : undefined
@@ -56,10 +59,18 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel }: Appoi
 
   const confirmReschedule = (nextDate: string, nextTime: string): boolean => {
     const requestedTime = new Date(`${nextDate}T${nextTime}`)
-    if (!nextDate || !nextTime || Number.isNaN(requestedTime.getTime()) || requestedTime <= new Date()) {
+    if (
+      !nextDate
+      || !nextTime
+      || Number.isNaN(requestedTime.getTime())
+      || requestedTime <= new Date()
+      || !activeDialog
+      || !selectedAppointment
+      || selectedAppointment.status === 'Cancelled'
+      || selectedAppointment.status === 'Completed'
+    ) {
       return false
     }
-    if (!activeDialog) return false
 
     onReschedule(activeDialog.appointmentId, nextDate, nextTime)
     setActiveDialog(null)
@@ -67,9 +78,29 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel }: Appoi
   }
 
   const confirmCancel = () => {
-    if (!activeDialog) return
+    if (
+      !activeDialog
+      || !selectedAppointment
+      || selectedAppointment.status === 'Cancelled'
+      || selectedAppointment.status === 'Completed'
+    ) return
     onCancel(activeDialog.appointmentId)
     setActiveDialog(null)
+  }
+
+  const confirmComplete = (amount: number): boolean => {
+    if (
+      !activeDialog
+      || !selectedAppointment
+      || selectedAppointment.status === 'Cancelled'
+      || selectedAppointment.status === 'Completed'
+      || selectedAppointment.date > todayDate
+      || !onComplete(activeDialog.appointmentId, amount)
+    ) {
+      return false
+    }
+    setActiveDialog(null)
+    return true
   }
 
   return (
@@ -132,6 +163,7 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel }: Appoi
           onModeChange={(mode) => setActiveDialog({ ...activeDialog, mode })}
           onConfirmReschedule={confirmReschedule}
           onConfirmCancel={confirmCancel}
+          onConfirmComplete={confirmComplete}
         />
       )}
     </div>

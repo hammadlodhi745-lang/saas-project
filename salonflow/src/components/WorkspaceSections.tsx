@@ -4,13 +4,25 @@ import type { Appointment } from '../data/dashboard'
 import { EmptyState } from './EmptyState'
 import './WorkspaceSections.css'
 
+function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  }).format(amount)
+}
+
 type CustomerSectionProps = {
   appointments: Appointment[]
 }
 
 export function CustomerSection({ appointments }: CustomerSectionProps) {
   const todaysAppointments = appointments.filter(
-    (appointment) => appointment.date === todayDate && appointment.status !== 'Cancelled',
+    (appointment) => (
+      appointment.date === todayDate
+      && appointment.status !== 'Cancelled'
+      && appointment.status !== 'Completed'
+    ),
   )
 
   return (
@@ -59,8 +71,8 @@ export function ServicesSection() {
           {services.map((service) => (
             <li className="workspace-list-item service-list-item" key={service.name}>
               <span className="service-name">{service.name}</span>
-              <span className="service-duration"><Clock3 size={12} />{service.duration}</span>
-              <strong className="service-price">{service.price}</strong>
+              {service.duration && <span className="service-duration"><Clock3 size={12} />{service.duration}</span>}
+              <strong className="service-price">{formatCurrency(service.price)}</strong>
             </li>
           ))}
         </ul>

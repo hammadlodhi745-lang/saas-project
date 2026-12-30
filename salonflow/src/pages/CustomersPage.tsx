@@ -55,7 +55,9 @@ export function CustomersPage({
       .sort((first, second) => first.name.localeCompare(second.name))
   }, [activity, customers, query])
 
-  const activeAppointmentsCount = appointments.filter((appointment) => appointment.status !== 'Cancelled').length
+  const activeAppointmentsCount = appointments.filter((appointment) => (
+    appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
+  )).length
   const selectedCustomer = activeDialog?.customerId
     ? customers.find((customer) => customer.id === activeDialog.customerId) ?? null
     : null

@@ -122,7 +122,10 @@ export function getCustomerMetrics(customer: Customer) {
 
   return {
     totalVisits: completedVisits.length,
-    totalSpend: completedVisits.reduce((total, visit) => total + visit.amount, 0),
+    totalSpend: completedVisits.reduce(
+      (totalCents, visit) => totalCents + Math.round(visit.amount * 100),
+      0,
+    ) / 100,
     lastVisit: lastVisit ? formatFullDate(lastVisit) : 'No visits yet',
   }
 }

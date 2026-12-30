@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ActivityFeed } from './components/ActivityFeed'
 import { AppointmentList } from './components/AppointmentList'
 import { DashboardHeader } from './components/DashboardHeader'
@@ -28,7 +28,9 @@ type DashboardProps = {
 function Dashboard({ appointments }: DashboardProps) {
   const ownerFirstName = salonProfile.ownerName.trim().split(/\s+/)[0]
   const todayLabel = getTodayLabel()
-  const activeAppointmentsCount = appointments.filter((appointment) => appointment.status !== 'Cancelled').length
+  const activeAppointmentsCount = appointments.filter((appointment) => (
+    appointment.status !== 'Cancelled' && appointment.status !== 'Completed'
+  )).length
 
   return (
     <div className="app-shell">
@@ -130,10 +132,56 @@ function Dashboard({ appointments }: DashboardProps) {
 function App() {
   const [appointmentRecords, setAppointmentRecords] = useState<Appointment[]>(sampleAppointments)
   const [customerRecords, setCustomerRecords] = useState<Customer[]>(sampleCustomers)
+  const completedAppointmentIds = useRef(new Set<string>())
   const updateAppointment = (id: string, updates: Partial<Appointment>) => {
     setAppointmentRecords((currentAppointments) => currentAppointments.map((appointment) => (
       appointment.id === id ? { ...appointment, ...updates } : appointment
     )))
+  }
+  const completeAppointment = (id: string, amount: number): boolean => {
+    const appointment = appointmentRecords.find((record) => record.id === id)
+    if (
+      !appointment
+      || appointment.status === 'Cancelled'
+      || appointment.status === 'Completed'
+      || appointment.date > todayDate
+      || !Number.isFinite(amount)
+      || amount <= 0
+      || completedAppointmentIds.current.has(id)
+    ) {
+      return false
+    }
+
+    completedAppointmentIds.current.add(id)
+    updateAppointment(id, { status: 'Completed', amount })
+
+    if (appointment.customerId) {
+      const historyEntryId = `appointment-${appointment.id}`
+      setCustomerRecords((currentCustomers) => currentCustomers.map((customer) => {
+        if (
+          customer.id !== appointment.customerId
+          || customer.history.some((visit) => visit.id === historyEntryId)
+        ) {
+          return customer
+        }
+        return {
+          ...customer,
+          history: [
+            ...customer.history,
+            {
+              id: historyEntryId,
+              date: appointment.date,
+              service: appointment.service,
+              staff: appointment.staff,
+              amount,
+              status: 'Completed',
+            },
+          ],
+        }
+      }))
+    }
+
+    return true
   }
   const addCustomer = (draft: CustomerDraft) => {
     const colors = ['lilac', 'rose', 'sage', 'sand'] as const
@@ -173,8 +221,19 @@ function App() {
         element={(
           <AppointmentsPage
             appointments={appointmentRecords}
-            onReschedule={(id, date, time) => updateAppointment(id, { date, time })}
-            onCancel={(id) => updateAppointment(id, { status: 'Cancelled' })}
+            onReschedule={(id, date, time) => {
+              const appointment = appointmentRecords.find((record) => record.id === id)
+              if (appointment && appointment.status !== 'Cancelled' && appointment.status !== 'Completed') {
+                updateAppointment(id, { date, time })
+              }
+            }}
+            onCancel={(id) => {
+              const appointment = appointmentRecords.find((record) => record.id === id)
+              if (appointment && appointment.status !== 'Cancelled' && appointment.status !== 'Completed') {
+                updateAppointment(id, { status: 'Cancelled' })
+              }
+            }}
+            onComplete={completeAppointment}
           />
         )}
       />

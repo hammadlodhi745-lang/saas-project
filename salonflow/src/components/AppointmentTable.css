@@ -70,6 +70,14 @@
   font-size: 9px !important;
 }
 
+.management-price {
+  display: block;
+  margin-top: 3px;
+  color: #514c59;
+  font-size: 8px;
+  font-weight: 600;
+}
+
 .appointment-detail-link,
 .appointment-card-details {
   display: inline-flex;
@@ -99,6 +107,11 @@
 .status-cancelled {
   color: #8a6060;
   background: #f7eded;
+}
+
+.status-completed {
+  color: #62836a;
+  background: #edf4ee;
 }
 
 @media (max-width: 980px) {

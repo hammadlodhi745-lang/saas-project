@@ -31,7 +31,7 @@ function formatCurrency(amount: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
-    maximumFractionDigits: 0,
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   }).format(amount)
 }
 
@@ -65,6 +65,7 @@ export function CustomerDialog({
       .filter((appointment) => (
         appointment.customerId === customer.id
         && appointment.status !== 'Cancelled'
+        && appointment.status !== 'Completed'
         && appointment.date >= todayDate
       ))
       .sort((first, second) => first.date.localeCompare(second.date) || first.time.localeCompare(second.time))
