@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import type { Appointment } from '../data/dashboard'
-import { formatAppointmentDate, formatAppointmentTime, getInitials } from '../data/dashboard'
+import { formatAppointmentDate, formatAppointmentTime, formatDurationMinutes, getInitials } from '../data/dashboard'
 import './AppointmentTable.css'
 
 type AppointmentTableProps = {
@@ -18,6 +18,18 @@ function formatCurrency(amount: number): string {
     currency: 'USD',
     maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   }).format(amount)
+}
+
+function AppointmentPrice({ appointment }: { appointment: Appointment }) {
+  const price = appointment.amount ?? appointment.servicePriceSnapshot
+  if (price === null) return null
+  return (
+    <small className="management-price">
+      {formatCurrency(price)}
+      {appointment.serviceDurationMinutesSnapshot != null
+        && ` · ${formatDurationMinutes(appointment.serviceDurationMinutesSnapshot)}`}
+    </small>
+  )
 }
 
 export function AppointmentTable({ appointments, onSelect }: AppointmentTableProps) {
@@ -49,7 +61,7 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
               </td>
               <td className="management-muted">
                 {appointment.service}
-                {appointment.amount !== null && <small className="management-price">{formatCurrency(appointment.amount)}</small>}
+                <AppointmentPrice appointment={appointment} />
               </td>
               <td className="management-muted">{appointment.staff}</td>
               <td><span className={`status-pill ${getStatusClass(appointment.status)}`}>{appointment.status}</span></td>
@@ -75,7 +87,7 @@ export function AppointmentTable({ appointments, onSelect }: AppointmentTablePro
             <div className="appointment-card-meta">
               <span>
                 {appointment.service}
-                {appointment.amount !== null && <small className="management-price">{formatCurrency(appointment.amount)}</small>}
+                <AppointmentPrice appointment={appointment} />
               </span>
               <span>{appointment.staff}</span>
             </div>

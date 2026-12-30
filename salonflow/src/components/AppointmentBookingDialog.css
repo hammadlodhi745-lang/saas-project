@@ -1,0 +1,245 @@
+.booking-dialog {
+  width: min(100%, 650px);
+}
+
+.booking-form {
+  display: grid;
+  gap: 16px;
+  padding-top: 17px;
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 13px 14px;
+}
+
+.booking-field {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  color: #5d5965;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.booking-field-full {
+  grid-column: 1 / -1;
+}
+
+.booking-field > span:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.booking-field > span:first-child small,
+.booking-field-hint {
+  color: #938e9a;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.booking-field input,
+.booking-field select,
+.booking-field textarea,
+.booking-input-icon input,
+.booking-input-icon select {
+  width: 100%;
+  min-width: 0;
+  min-height: 37px;
+  padding: 0 9px;
+  border: 1px solid #e9e6ef;
+  border-radius: 6px;
+  outline: none;
+  color: #514c59;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus,
+.booking-input-icon input:focus,
+.booking-input-icon select:focus {
+  border-color: #a99bc9;
+  box-shadow: 0 0 0 2px rgb(111 91 169 / 10%);
+}
+
+.booking-field textarea {
+  min-height: 74px;
+  padding: 9px;
+  resize: vertical;
+}
+
+.booking-field select:disabled,
+.booking-input-icon select:disabled {
+  color: #a09ba7;
+  background: #f8f7f9;
+  cursor: not-allowed;
+}
+
+.booking-input-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.booking-input-icon > svg {
+  position: absolute;
+  left: 9px;
+  flex: 0 0 auto;
+  color: #938e9a;
+  pointer-events: none;
+}
+
+.booking-input-icon input,
+.booking-input-icon select {
+  padding-left: 30px;
+}
+
+.booking-new-customer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #eeeaf4;
+  border-radius: 7px;
+  background: #fbfafd;
+}
+
+.booking-new-customer > p {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #625a70;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.booking-new-customer > p svg {
+  color: #7562a8;
+}
+
+.booking-duration {
+  display: grid;
+  min-height: 59px;
+  align-content: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid #eeeaf4;
+  border-radius: 6px;
+  background: #fbfafd;
+}
+
+.booking-duration > span,
+.booking-duration > small {
+  color: #938e9a;
+  font-size: 9px;
+}
+
+.booking-duration > strong {
+  color: #514c59;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.booking-error {
+  margin: 0;
+  color: #a85656;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.booking-actions {
+  margin-top: 0;
+}
+
+.booking-review {
+  display: grid;
+  gap: 14px;
+  padding-top: 17px;
+}
+
+.booking-review-intro,
+.booking-sample-note {
+  margin: 0;
+  color: #77727f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.booking-summary {
+  margin: 0;
+  border-top: 1px solid #f1eff3;
+}
+
+.booking-summary > div {
+  display: flex;
+  min-height: 41px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid #f1eff3;
+}
+
+.booking-summary dt,
+.booking-summary dd {
+  margin: 0;
+  font-size: 10px;
+}
+
+.booking-summary dt {
+  color: #898491;
+}
+
+.booking-summary dd {
+  color: #514c59;
+  font-weight: 600;
+  text-align: right;
+}
+
+.booking-summary .booking-summary-notes {
+  align-items: flex-start;
+  padding: 11px 0;
+}
+
+.booking-summary-notes dd {
+  max-width: 70%;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.booking-sample-note {
+  color: #9a95a1;
+  font-size: 9px;
+}
+
+@media (max-width: 560px) {
+  .booking-dialog {
+    width: min(100%, 480px);
+  }
+
+  .booking-form-grid,
+  .booking-new-customer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .booking-field-full,
+  .booking-new-customer > p {
+    grid-column: auto;
+  }
+
+  .booking-dialog .appointment-dialog-actions {
+    justify-content: stretch;
+  }
+
+  .booking-dialog .appointment-dialog-actions button {
+    flex: 1;
+  }
+}

@@ -1,5 +1,6 @@
-import { CalendarDays, Search } from 'lucide-react'
+import { CalendarDays, Plus, Search } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { AppointmentBookingDialog } from '../components/AppointmentBookingDialog'
 import { AppointmentDialog } from '../components/AppointmentDialog'
 import type { AppointmentDialogMode } from '../components/AppointmentDialog'
 import { AppointmentFilters } from '../components/AppointmentFilters'
@@ -8,11 +9,18 @@ import { DashboardHeader } from '../components/DashboardHeader'
 import { EmptyState } from '../components/EmptyState'
 import { Sidebar } from '../components/Sidebar'
 import { salonProfile, todayDate } from '../data/dashboard'
-import type { Appointment, AppointmentStatus } from '../data/dashboard'
+import type { Appointment, AppointmentStatus, SalonService } from '../data/dashboard'
+import type { Customer } from '../data/customers'
+import type { AppointmentBookingDraft } from '../data/booking'
+import type { StaffMember } from '../data/team'
 import './AppointmentsPage.css'
 
 type AppointmentsPageProps = {
   appointments: Appointment[]
+  customers: Customer[]
+  services: SalonService[]
+  staffMembers: StaffMember[]
+  onCreateAppointment: (draft: AppointmentBookingDraft) => boolean
   onReschedule: (id: string, date: string, time: string) => void
   onCancel: (id: string) => void
   onComplete: (id: string, amount: number) => boolean
@@ -23,11 +31,21 @@ type ActiveDialog = {
   mode: AppointmentDialogMode
 } | null
 
-export function AppointmentsPage({ appointments, onReschedule, onCancel, onComplete }: AppointmentsPageProps) {
+export function AppointmentsPage({
+  appointments,
+  customers,
+  services,
+  staffMembers,
+  onCreateAppointment,
+  onReschedule,
+  onCancel,
+  onComplete,
+}: AppointmentsPageProps) {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState<AppointmentStatus | 'all'>('all')
   const [date, setDate] = useState('')
   const [activeDialog, setActiveDialog] = useState<ActiveDialog>(null)
+  const [isBookingOpen, setIsBookingOpen] = useState(false)
 
   const filteredAppointments = useMemo(() => {
     const query = search.trim().toLocaleLowerCase()
@@ -115,7 +133,12 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel, onCompl
               <h1 id="appointments-page-title">Appointments</h1>
               <p className="welcome-copy">Review bookings, customer details, and appointment status.</p>
             </div>
-            <span className="appointments-total">{activeAppointmentsCount} active</span>
+            <div className="appointments-heading-actions">
+              <span className="appointments-total">{activeAppointmentsCount} active</span>
+              <button className="quick-action-primary add-appointment-button" type="button" onClick={() => setIsBookingOpen(true)}>
+                <Plus size={15} /> New appointment
+              </button>
+            </div>
           </section>
 
           <AppointmentFilters
@@ -164,6 +187,16 @@ export function AppointmentsPage({ appointments, onReschedule, onCancel, onCompl
           onConfirmReschedule={confirmReschedule}
           onConfirmCancel={confirmCancel}
           onConfirmComplete={confirmComplete}
+        />
+      )}
+      {isBookingOpen && (
+        <AppointmentBookingDialog
+          appointments={appointments}
+          customers={customers}
+          services={services}
+          staffMembers={staffMembers}
+          onClose={() => setIsBookingOpen(false)}
+          onCreate={onCreateAppointment}
         />
       )}
     </div>

@@ -43,6 +43,18 @@
   white-space: nowrap;
 }
 
+.appointments-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.add-appointment-button {
+  min-height: 34px;
+  padding: 0 11px;
+  font-size: 10px;
+}
+
 .appointment-management-panel {
   overflow: hidden;
 }
@@ -105,6 +117,11 @@
     align-items: flex-start;
     margin-bottom: 16px;
   }
+
+  .appointments-heading-actions {
+    align-items: flex-end;
+    flex-direction: column-reverse;
+  }
 }
 
 @media (max-width: 540px) {
@@ -125,6 +142,17 @@
   .appointments-total {
     padding: 6px 7px;
     font-size: 9px;
+  }
+
+  .appointments-heading-actions {
+    gap: 7px;
+  }
+
+  .add-appointment-button {
+    min-height: 32px;
+    padding: 0 8px;
+    font-size: 9px;
+    white-space: nowrap;
   }
 
   .appointment-results-heading {

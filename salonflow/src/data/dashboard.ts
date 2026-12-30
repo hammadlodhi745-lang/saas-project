@@ -18,12 +18,15 @@ export type Appointment = {
   phone: string
   email: string
   service: string
+  serviceId?: string | null
   servicePriceSnapshot: number | null
+  serviceDurationMinutesSnapshot?: number | null
   staffId: string
   staff: string
   status: AppointmentStatus
   amount: number | null
   color: AvatarTone
+  notes?: string
 }
 
 export type AppointmentStatus = 'Confirmed' | 'In progress' | 'Checked in' | 'Cancelled' | 'Completed'
@@ -121,12 +124,12 @@ function getServicePriceSnapshot(serviceName: string): number | null {
 }
 
 export const appointments: Appointment[] = [
-  { id: 'apt-101', customerId: 'customer-emma-mitchell', date: getDateOffset(0), time: '13:30', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Balayage & toner', servicePriceSnapshot: getServicePriceSnapshot('Balayage & toner'), staffId: 'staff-ava-morgan', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
-  { id: 'apt-102', customerId: 'customer-sophie-chen', date: getDateOffset(0), time: '14:00', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Signature blowout', servicePriceSnapshot: getServicePriceSnapshot('Signature blowout'), staffId: 'staff-jade-lewis', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
-  { id: 'apt-103', customerId: 'customer-olivia-reed', date: getDateOffset(0), time: '14:45', client: 'Olivia Reed', phone: '+1 (212) 555-0163', email: 'olivia.reed@example.com', service: 'Cut & style', servicePriceSnapshot: getServicePriceSnapshot('Cut & style'), staffId: 'staff-mia-patel', staff: 'Mia Patel', status: 'In progress', amount: null, color: 'sage' },
-  { id: 'apt-104', customerId: 'customer-nina-brooks', date: getDateOffset(0), time: '15:30', client: 'Nina Brooks', phone: '+1 (212) 555-0129', email: 'nina.brooks@example.com', service: 'Gel manicure', servicePriceSnapshot: getServicePriceSnapshot('Gel manicure'), staffId: 'staff-sofia-kim', staff: 'Sofia Kim', status: 'Checked in', amount: null, color: 'sand' },
-  { id: 'apt-105', customerId: 'customer-emma-mitchell', date: getDateOffset(1), time: '10:00', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Root touch-up', servicePriceSnapshot: null, staffId: 'staff-ava-morgan', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
-  { id: 'apt-106', customerId: 'customer-sophie-chen', date: getDateOffset(2), time: '11:30', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Gloss & blowout', servicePriceSnapshot: getServicePriceSnapshot('Gloss & blowout'), staffId: 'staff-jade-lewis', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
+  { id: 'apt-101', customerId: 'customer-emma-mitchell', date: getDateOffset(0), time: '13:30', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Balayage & toner', serviceId: 'service-balayage-toner', servicePriceSnapshot: getServicePriceSnapshot('Balayage & toner'), serviceDurationMinutesSnapshot: 150, staffId: 'staff-ava-morgan', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
+  { id: 'apt-102', customerId: 'customer-sophie-chen', date: getDateOffset(0), time: '14:00', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Signature blowout', serviceId: 'service-signature-blowout', servicePriceSnapshot: getServicePriceSnapshot('Signature blowout'), serviceDurationMinutesSnapshot: 45, staffId: 'staff-jade-lewis', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
+  { id: 'apt-103', customerId: 'customer-olivia-reed', date: getDateOffset(0), time: '14:45', client: 'Olivia Reed', phone: '+1 (212) 555-0163', email: 'olivia.reed@example.com', service: 'Cut & style', serviceId: 'service-cut-style', servicePriceSnapshot: getServicePriceSnapshot('Cut & style'), serviceDurationMinutesSnapshot: 60, staffId: 'staff-mia-patel', staff: 'Mia Patel', status: 'In progress', amount: null, color: 'sage' },
+  { id: 'apt-104', customerId: 'customer-nina-brooks', date: getDateOffset(0), time: '15:30', client: 'Nina Brooks', phone: '+1 (212) 555-0129', email: 'nina.brooks@example.com', service: 'Gel manicure', serviceId: 'service-gel-manicure', servicePriceSnapshot: getServicePriceSnapshot('Gel manicure'), serviceDurationMinutesSnapshot: 60, staffId: 'staff-sofia-kim', staff: 'Sofia Kim', status: 'Checked in', amount: null, color: 'sand' },
+  { id: 'apt-105', customerId: 'customer-emma-mitchell', date: getDateOffset(1), time: '10:00', client: 'Emma Mitchell', phone: '+1 (212) 555-0142', email: 'emma.mitchell@example.com', service: 'Root touch-up', serviceId: null, servicePriceSnapshot: null, serviceDurationMinutesSnapshot: null, staffId: 'staff-ava-morgan', staff: 'Ava Morgan', status: 'Confirmed', amount: null, color: 'lilac' },
+  { id: 'apt-106', customerId: 'customer-sophie-chen', date: getDateOffset(2), time: '11:30', client: 'Sophie Chen', phone: '+1 (212) 555-0187', email: 'sophie.chen@example.com', service: 'Gloss & blowout', serviceId: 'service-gloss-blowout', servicePriceSnapshot: getServicePriceSnapshot('Gloss & blowout'), serviceDurationMinutesSnapshot: 75, staffId: 'staff-jade-lewis', staff: 'Jade Lewis', status: 'Confirmed', amount: null, color: 'rose' },
 ]
 
 export const activities: {

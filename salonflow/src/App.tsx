@@ -17,6 +17,8 @@ import { AppointmentsPage } from './pages/AppointmentsPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { TeamPage } from './pages/TeamPage'
+import { validateAppointmentBooking } from './data/booking'
+import type { AppointmentBookingDraft } from './data/booking'
 import {
   appointments as sampleAppointments,
   getTodayLabel,
@@ -293,6 +295,64 @@ function App() {
   const deleteStaff = (staffId: string) => {
     setStaffRecords((currentStaff) => currentStaff.filter((staff) => staff.id !== staffId))
   }
+  const createAppointment = (draft: AppointmentBookingDraft): boolean => {
+    const validationError = validateAppointmentBooking(
+      draft,
+      appointmentRecords,
+      customerRecords,
+      serviceRecords,
+      staffRecords,
+    )
+    if (validationError) return false
+
+    const service = serviceRecords.find((item) => item.id === draft.serviceId)
+    const staff = staffRecords.find((item) => item.id === draft.staffId)
+    if (!service || !staff) return false
+
+    let customer: Customer | undefined
+    if (draft.customerId) {
+      customer = customerRecords.find((item) => item.id === draft.customerId)
+      if (!customer) return false
+    } else if (draft.newCustomer) {
+      const colors = ['lilac', 'rose', 'sage', 'sand'] as const
+      customer = {
+        name: draft.newCustomer.name.trim(),
+        email: draft.newCustomer.email.trim().toLocaleLowerCase(),
+        phone: draft.newCustomer.phone.trim(),
+        id: crypto.randomUUID(),
+        color: colors[customerRecords.length % colors.length],
+        joinedAt: todayDate,
+        history: [],
+      }
+    } else {
+      return false
+    }
+    if (!customer) return false
+
+    const appointment: Appointment = {
+      id: crypto.randomUUID(),
+      customerId: customer.id,
+      date: draft.date,
+      time: draft.time,
+      client: customer.name,
+      phone: customer.phone,
+      email: customer.email,
+      service: service.name,
+      serviceId: service.id,
+      servicePriceSnapshot: Math.round(draft.price * 100) / 100,
+      serviceDurationMinutesSnapshot: service.durationMinutes,
+      staffId: staff.id,
+      staff: staff.name,
+      status: 'Confirmed',
+      amount: null,
+      color: customer.color,
+      ...(draft.notes ? { notes: draft.notes } : {}),
+    }
+
+    if (!draft.customerId) setCustomerRecords((currentCustomers) => [customer, ...currentCustomers])
+    setAppointmentRecords((currentAppointments) => [appointment, ...currentAppointments])
+    return true
+  }
 
   return (
     <Routes>
@@ -302,6 +362,10 @@ function App() {
         element={(
           <AppointmentsPage
             appointments={appointmentRecords}
+            customers={customerRecords}
+            services={serviceRecords}
+            staffMembers={staffRecords}
+            onCreateAppointment={createAppointment}
             onReschedule={(id, date, time) => {
               const appointment = appointmentRecords.find((record) => record.id === id)
               if (appointment && appointment.status !== 'Cancelled' && appointment.status !== 'Completed') {

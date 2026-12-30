@@ -2,6 +2,7 @@ import { CalendarDays, Clock3, Mail, Phone, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import {
+  formatDurationMinutes,
   formatAppointmentDate,
   formatAppointmentTime,
   todayDate,
@@ -115,12 +116,19 @@ export function AppointmentDialog({
               <div><dt><CalendarDays size={15} /> Date</dt><dd>{formatAppointmentDate(appointment.date, true)}</dd></div>
               <div><dt><Clock3 size={15} /> Time</dt><dd>{formatAppointmentTime(appointment.time)}</dd></div>
               <div><dt>Service</dt><dd>{appointment.service}</dd></div>
+              {appointment.serviceDurationMinutesSnapshot != null && (
+                <div><dt>Duration</dt><dd>{formatDurationMinutes(appointment.serviceDurationMinutesSnapshot)}</dd></div>
+              )}
               {appointment.status === 'Completed' && appointment.amount !== null && (
                 <div><dt>Amount paid</dt><dd>{formatCurrency(appointment.amount)}</dd></div>
+              )}
+              {appointment.status !== 'Completed' && appointment.servicePriceSnapshot !== null && (
+                <div><dt>Booking price</dt><dd>{formatCurrency(appointment.servicePriceSnapshot)}</dd></div>
               )}
               <div><dt>Staff member</dt><dd>{appointment.staff}</dd></div>
               <div><dt><Phone size={14} /> Phone</dt><dd>{appointment.phone}</dd></div>
               <div><dt><Mail size={14} /> Email</dt><dd>{appointment.email}</dd></div>
+              {appointment.notes && <div><dt>Notes</dt><dd>{appointment.notes}</dd></div>}
             </dl>
             <footer className="appointment-dialog-actions">
               <button className="dialog-secondary-button" type="button" onClick={onClose}>Close</button>
