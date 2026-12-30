@@ -1,0 +1,84 @@
+.report-metric-card {
+  min-width: 0;
+  padding: 16px 17px 15px;
+  border: 1px solid #eeedf1;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.report-metric-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #77727f;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.report-metric-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 7px;
+  color: #7561b4;
+  background: #f1eef9;
+}
+
+.report-metric-icon-cancelled {
+  color: #a66060;
+  background: #f8eeee;
+}
+
+.report-metric-icon-customers {
+  color: #59886e;
+  background: #edf5ef;
+}
+
+.report-metric-icon-average {
+  color: #b8725b;
+  background: #fbf0eb;
+}
+
+.report-metric-value {
+  display: block;
+  overflow: hidden;
+  margin-top: 11px;
+  color: #292630;
+  font-size: clamp(20px, 1.8vw, 25px);
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-metric-detail {
+  display: block;
+  margin-top: 7px;
+  color: #9894a0;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+@media (max-width: 540px) {
+  .report-metric-card {
+    padding: 13px;
+  }
+
+  .report-metric-top {
+    font-size: 9px;
+  }
+
+  .report-metric-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .report-metric-value {
+    margin-top: 8px;
+    font-size: 20px;
+  }
+}

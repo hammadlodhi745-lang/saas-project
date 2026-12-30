@@ -17,6 +17,7 @@ import { AppointmentsPage } from './pages/AppointmentsPage'
 import { CustomersPage } from './pages/CustomersPage'
 import { ServicesPage } from './pages/ServicesPage'
 import { TeamPage } from './pages/TeamPage'
+import { ReportsPage } from './pages/ReportsPage'
 import { validateAppointmentBooking } from './data/booking'
 import type { AppointmentBookingDraft } from './data/booking'
 import {
@@ -417,6 +418,17 @@ function App() {
             onAddStaff={addStaff}
             onUpdateStaff={updateStaff}
             onDeleteStaff={deleteStaff}
+          />
+        )}
+      />
+      <Route
+        path="/reports"
+        element={(
+          <ReportsPage
+            appointments={appointmentRecords}
+            customers={customerRecords}
+            services={serviceRecords}
+            staffMembers={staffRecords}
           />
         )}
       />

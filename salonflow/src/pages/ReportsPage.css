@@ -1,0 +1,241 @@
+.reports-page-content {
+  max-width: 1360px;
+}
+
+.reports-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+
+.reports-page-heading .eyebrow {
+  margin-bottom: 8px;
+  color: #918c99;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.reports-page-heading h1 {
+  margin: 0;
+  color: #2a2731;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(25px, 2.1vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.reports-page-heading .welcome-copy {
+  margin-top: 7px;
+}
+
+.report-export-button {
+  min-height: 35px;
+  padding: 0 11px;
+  border: 1px solid #6f5ba9;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.report-export-button:disabled {
+  border-color: #d4d0dc;
+  color: #a09ba7;
+  background: #efedf2;
+  cursor: not-allowed;
+}
+
+.reports-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 11px;
+  margin-bottom: 15px;
+  padding: 13px 15px;
+}
+
+.report-filter-field {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  color: #77727f;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.report-filter-field input,
+.report-filter-field select {
+  min-width: 145px;
+  min-height: 34px;
+  padding: 0 8px;
+  border: 1px solid #e9e6ef;
+  border-radius: 5px;
+  outline: none;
+  color: #514c59;
+  background: #fff;
+  font: inherit;
+  font-size: 10px;
+}
+
+.report-period-field select {
+  min-width: 120px;
+}
+
+.report-filter-field input:focus,
+.report-filter-field select:focus {
+  border-color: #a99bc9;
+  box-shadow: 0 0 0 2px rgb(111 91 169 / 10%);
+}
+
+.report-filter-note {
+  margin: 0 0 9px auto;
+  color: #9894a0;
+  font-size: 9px;
+  text-align: right;
+}
+
+.reports-validation-error {
+  margin: -7px 2px 13px;
+  color: #a85656;
+  font-size: 10px;
+}
+
+.report-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.reports-primary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
+  align-items: stretch;
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.reports-section {
+  margin-top: 23px;
+}
+
+.reports-section-heading {
+  margin-bottom: 12px;
+}
+
+.reports-section-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.reports-section-heading h2 {
+  margin: 0;
+  color: #2d2a34;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.reports-two-column-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.reports-session-note {
+  margin: 18px 2px 0;
+  color: #a09ba7;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1120px) {
+  .report-metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .reports-primary-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(230px, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .reports-filters {
+    flex-wrap: wrap;
+  }
+
+  .report-filter-note {
+    flex-basis: 100%;
+    margin: 1px 0 0;
+    text-align: left;
+  }
+
+  .reports-primary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .reports-page-content {
+    padding-top: 23px;
+  }
+
+  .reports-page-heading {
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .reports-two-column-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .reports-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .report-filter-field input,
+  .report-filter-field select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .report-filter-note {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .reports-page-heading {
+    gap: 9px;
+  }
+
+  .reports-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .reports-page-heading .welcome-copy {
+    max-width: 230px;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .report-export-button {
+    min-height: 33px;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 9px;
+  }
+
+  .report-export-button svg {
+    width: 13px;
+  }
+}

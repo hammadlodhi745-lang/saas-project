@@ -1,0 +1,146 @@
+.revenue-trend-panel {
+  min-width: 0;
+  padding: 19px 20px 15px;
+}
+
+.revenue-trend-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.revenue-trend-heading h2 {
+  margin: 0;
+  color: #2d2a34;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.revenue-trend-period {
+  padding: 6px 8px;
+  border: 1px solid #eeedf1;
+  border-radius: 5px;
+  color: #77727e;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.report-chart {
+  position: relative;
+  height: 220px;
+  margin-top: 14px;
+  padding-left: 43px;
+}
+
+.report-chart-y-labels {
+  position: absolute;
+  inset: 0 auto 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #a09ba7;
+  font-size: 8px;
+}
+
+.report-chart-svg {
+  display: block;
+  width: 100%;
+  height: 190px;
+  overflow: visible;
+}
+
+.report-chart-gridline {
+  stroke: #efedf2;
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+
+.report-chart-area {
+  fill: #8a75c7;
+  fill-opacity: 0.1;
+}
+
+.report-chart-line {
+  fill: none;
+  stroke: #806cba;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  vector-effect: non-scaling-stroke;
+}
+
+.report-chart-endpoint {
+  fill: #fff;
+  stroke: #806cba;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.report-chart-x-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 3px 2px 0;
+  color: #a09ba7;
+  font-size: 8px;
+}
+
+.report-chart-x-labels span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.report-chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0 0 43px;
+  color: #77727f;
+  font-size: 9px;
+}
+
+.report-chart-legend span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #806cba;
+}
+
+.revenue-trend-empty {
+  display: grid;
+  min-height: 220px;
+  align-items: center;
+}
+
+.revenue-trend-empty .empty-state {
+  padding: 16px;
+}
+
+@media (max-width: 540px) {
+  .revenue-trend-panel {
+    padding: 16px 13px 13px;
+  }
+
+  .report-chart {
+    height: 195px;
+    padding-left: 35px;
+  }
+
+  .report-chart-svg {
+    height: 165px;
+  }
+
+  .report-chart-y-labels {
+    font-size: 7px;
+  }
+
+  .report-chart-x-labels {
+    font-size: 7px;
+  }
+
+  .report-chart-legend {
+    margin-left: 35px;
+  }
+}
