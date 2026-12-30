@@ -41,11 +41,14 @@ export function CustomersPage({
     const searchTerm = query.trim().toLocaleLowerCase()
     return customers
       .filter((customer) => {
+        const digits = searchTerm.replace(/\D/g, '')
+        const isPhoneSearch = digits.length > 0 && /^[+0-9(). -]+$/.test(searchTerm)
         const matchesSearch = [
           customer.name,
           customer.email,
           customer.phone,
         ].some((value) => value.toLocaleLowerCase().includes(searchTerm))
+          || (isPhoneSearch && customer.phone.replace(/\D/g, '').includes(digits))
         const matchesActivity = activity === 'all' || getCustomerActivity(customer) === activity
         return matchesSearch && matchesActivity
       })

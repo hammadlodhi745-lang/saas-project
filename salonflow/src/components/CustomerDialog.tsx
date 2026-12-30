@@ -5,7 +5,9 @@ import { EmptyState } from './EmptyState'
 import {
   formatAppointmentDate,
   formatAppointmentTime,
+  formatFullDate,
   getInitials,
+  todayDate,
 } from '../data/dashboard'
 import type { Appointment } from '../data/dashboard'
 import { getCustomerActivity, getCustomerMetrics } from '../data/customers'
@@ -60,7 +62,11 @@ export function CustomerDialog({
 
   const customerAppointments = customer
     ? appointments
-      .filter((appointment) => appointment.customerId === customer.id && appointment.status !== 'Cancelled')
+      .filter((appointment) => (
+        appointment.customerId === customer.id
+        && appointment.status !== 'Cancelled'
+        && appointment.date >= todayDate
+      ))
       .sort((first, second) => first.date.localeCompare(second.date) || first.time.localeCompare(second.time))
     : []
   const metrics = customer ? getCustomerMetrics(customer) : null
@@ -183,7 +189,7 @@ export function CustomerDialog({
             <div className="customer-profile-contact">
               <span><Mail size={14} />{customer.email}</span>
               <span><Phone size={14} />{customer.phone}</span>
-              <span><UserRound size={14} />Customer since {formatAppointmentDate(customer.joinedAt, true)}</span>
+              <span><UserRound size={14} />Customer since {formatFullDate(customer.joinedAt)}</span>
             </div>
             <div className="customer-metric-grid">
               <article><span>Total visits</span><strong>{metrics.totalVisits}</strong></article>
@@ -203,7 +209,7 @@ export function CustomerDialog({
                     .sort((first, second) => second.date.localeCompare(first.date))
                     .map((visit) => (
                       <li key={visit.id}>
-                        <span className="history-date">{formatAppointmentDate(visit.date)}</span>
+                        <span className="history-date">{formatFullDate(visit.date)}</span>
                         <span className="history-service"><strong>{visit.service}</strong><small>{visit.staff}</small></span>
                         <span className="history-amount">{formatCurrency(visit.amount)}</span>
                       </li>
@@ -246,7 +252,7 @@ export function CustomerDialog({
             <p className="dialog-description">
               Delete <strong>{customer.name}</strong> and their customer profile? Their appointment records will remain in the schedule with saved contact details.
             </p>
-            <p className="cancel-note">This change only affects the current browser session and cannot be undone after you close this dialog.</p>
+            <p className="cancel-note">This cannot be undone. Their visit and spending history will also be removed.</p>
             <footer className="appointment-dialog-actions">
               <button className="dialog-secondary-button" type="button" onClick={() => onModeChange('details')}>Keep customer</button>
               <button className="dialog-danger-button" type="button" onClick={onDelete}>Confirm deletion</button>

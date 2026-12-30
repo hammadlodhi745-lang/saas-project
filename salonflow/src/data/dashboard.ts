@@ -55,6 +55,11 @@ export function formatAppointmentDate(date: string, includeWeekday = false): str
   }).format(new Date(`${date}T12:00:00`))
 }
 
+export function formatFullDate(date: string): string {
+  return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    .format(new Date(`${date}T12:00:00`))
+}
+
 export function formatAppointmentTime(time: string): string {
   const [hours, minutes] = time.split(':').map(Number)
   const date = new Date()

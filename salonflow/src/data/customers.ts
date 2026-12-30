@@ -1,4 +1,4 @@
-import { formatAppointmentDate, getDateKey, todayDate } from './dashboard'
+import { formatFullDate, getDateKey, todayDate } from './dashboard'
 import type { AvatarTone } from './dashboard'
 
 export type CustomerActivity = 'Active' | 'Inactive' | 'New'
@@ -123,6 +123,6 @@ export function getCustomerMetrics(customer: Customer) {
   return {
     totalVisits: completedVisits.length,
     totalSpend: completedVisits.reduce((total, visit) => total + visit.amount, 0),
-    lastVisit: lastVisit ? formatAppointmentDate(lastVisit) : 'No visits yet',
+    lastVisit: lastVisit ? formatFullDate(lastVisit) : 'No visits yet',
   }
 }
